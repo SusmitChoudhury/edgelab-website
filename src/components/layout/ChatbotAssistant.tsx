@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { getWhatsAppUrl } from '@/config/site';
 import { useCurrency } from '@/context/CurrencyContext';
+import { useBlackFriday } from '@/context/BlackFridayContext';
 
 // ─────────────────────────────────────────────────
 // Types
@@ -69,7 +70,7 @@ const FormattedMessage: React.FC<{
           <tbody>
             {dataRows.map((r, rIdx) => {
               const cells = parseCells(r);
-              const isRecommended = r.includes('RECOMMENDED') || r.includes('⭐') || r.includes('14,999') || r.includes('Business Plus');
+              const isRecommended = r.includes('RECOMMENDED') || r.includes('⭐') || r.includes('10,499.30') || r.includes('629.30') || r.includes('Business Plus');
               return (
                 <tr
                   key={rIdx}
@@ -226,7 +227,7 @@ const FormattedMessage: React.FC<{
   }
 
   // If plans or pricing were mentioned, append quick CTA action chips
-  const hasPlans = content.includes('Starter') || content.includes('Business Plus') || content.includes('14,999') || content.includes('899') || content.includes('EdgeCare');
+  const hasPlans = content.includes('Starter') || content.includes('Business Plus') || content.includes('10,499') || content.includes('629.30') || content.includes('EdgeCare');
 
   return (
     <div>
@@ -260,8 +261,9 @@ const FormattedMessage: React.FC<{
 // ─────────────────────────────────────────────────
 export const ChatbotAssistant: React.FC = () => {
   const { currency, pricingTiers } = useCurrency();
+  const { isIntroOpen } = useBlackFriday();
   const businessPlusTier = pricingTiers.find((t) => t.id === 'business-plus');
-  const businessPlusPrice = businessPlusTier ? businessPlusTier.price : (currency === 'USD' ? '$899' : '₹14,999');
+  const businessPlusPrice = businessPlusTier ? businessPlusTier.price : (currency === 'USD' ? '$629.30' : '₹10,499.30');
 
   const [isOpen, setIsOpen] = useState(false);
   const [hasAutoOpened, setHasAutoOpened] = useState(false);
@@ -276,16 +278,16 @@ export const ChatbotAssistant: React.FC = () => {
 
   // Quick action prompts
   const quickActions = [
-    { label: '💰 Show all plans & pricing', prompt: 'What plans do you have? Show me all pricing' },
+    { label: '🏷️ Black Friday 30% OFF pricing', prompt: 'Show me all plans with the 30% Black Friday discount' },
     { label: '🚗 Website for my car shop', prompt: 'I need a website for my car shop' },
     { label: '🍽️ Restaurant / Cafe platform', prompt: 'I need a website for my restaurant' },
     { label: '🛠️ What services do you offer?', prompt: 'What services do you offer?' },
     { label: '📞 Connect with EdgeLab team', prompt: 'Connect me with the team on WhatsApp' },
   ];
 
-  // ─── Auto-open on first visit (Desktop only, never intrusive on mobile) ────
+  // ─── Auto-open on first visit after intro animation finishes ────
   useEffect(() => {
-    if (hasAutoOpened) return;
+    if (isIntroOpen || hasAutoOpened) return;
     if (typeof window !== 'undefined' && window.innerWidth < 768) return;
     const hasOpened = sessionStorage.getItem('edgelab-chat-opened');
     if (!hasOpened) {
@@ -299,14 +301,14 @@ export const ChatbotAssistant: React.FC = () => {
             id: 'welcome',
             role: 'assistant',
             content:
-              "Hello! Welcome to EdgeLab Digital Solutions 👋\n\nWe build high-performance bespoke websites, commercial video reels, and complete digital systems. Tell me what type of business you run, or choose an option below!",
+              "Hello! Welcome to EdgeLab Digital Solutions 👋\n\nOur **Longest Black Friday Sale is LIVE till 2 December**: **all plans are 30% OFF (*additional cost included)**.\n\nTell me what type of business you run, or choose an option below!",
             timestamp: Date.now(),
           },
         ]);
-      }, 2500); // 2.5 second delay after page load
+      }, 2500); // 2.5 second delay after intro finishes
       return () => clearTimeout(timer);
     }
-  }, [hasAutoOpened]);
+  }, [hasAutoOpened, isIntroOpen]);
 
   // ─── Scroll to bottom on new messages ────────
   useEffect(() => {

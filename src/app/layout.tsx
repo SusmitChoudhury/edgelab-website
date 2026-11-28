@@ -7,6 +7,8 @@ import { Footer } from '@/components/layout/Footer';
 import { ChatbotAssistant } from '@/components/layout/ChatbotAssistant';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
 import { CurrencyProvider } from '@/context/CurrencyContext';
+import { BlackFridayProvider } from '@/context/BlackFridayContext';
+import { BlackFridayIntroPopup } from '@/components/black-friday/BlackFridayIntroPopup';
 
 const sansFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -34,11 +36,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'EdgeLab — Your Business, Finally Online | Premium Digital Solutions',
+    default: 'EdgeLab — Longest Black Friday Sale: All Plans 30% Off Till 2 December',
     template: '%s | EdgeLab',
   },
   description:
-    'EdgeLab builds bespoke websites, digital ordering systems, commercial photography, short-form reels, and manages ongoing digital presence for ambitious businesses.',
+    'Longest Black Friday Sale till 2 December: all EdgeLab website, studio media & growth plans at 30% OFF (*additional cost included).',
   keywords: [
     'website development',
     'website design',
@@ -52,6 +54,7 @@ export const metadata: Metadata = {
     'website management',
     'business websites',
     'restaurant digital ordering',
+    'black friday web design sale',
     'India',
   ],
   authors: [{ name: 'EdgeLab Digital Solutions' }],
@@ -61,9 +64,9 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'EdgeLab — Your Business, Finally Online',
+    title: 'EdgeLab — Longest Black Friday Sale (30% OFF All Plans Till 2 December)',
     description:
-      'EdgeLab is a complete digital partner for businesses: from building bespoke websites to managing social media, shooting commercial photography, producing reels, and ongoing care.',
+      'All EdgeLab plans at 30% OFF (*additional cost included) till 2 December. Bespoke websites, commercial photography, reels, and ongoing digital management.',
     url: SITE_URL,
     siteName: 'EdgeLab',
     locale: 'en_IN',
@@ -79,9 +82,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EdgeLab — Your Business, Finally Online',
+    title: 'EdgeLab — Longest Black Friday Sale: 30% OFF All Plans Till 2 December',
     description:
-      'Bespoke web engineering, commercial photography, reels production, and ongoing digital management.',
+      'All EdgeLab plans 30% OFF (*additional cost included) till 2 December.',
     images: ['/assets/projects/restaurant/hero.png'],
   },
   robots: {
@@ -141,7 +144,7 @@ export default function RootLayout({
         url: SITE_URL,
         telephone: CONTACT.phoneDisplay,
         email: CONTACT.email,
-        priceRange: '$399 - $2,499 / ₹4,999 - ₹37,999',
+        priceRange: '$279.30 - $1,749.30 / ₹3,499.30 - ₹26,599.30 (30% Off Black Friday Sale)',
         address: {
           '@type': 'PostalAddress',
           addressCountry: 'IN',
@@ -160,16 +163,19 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased text-[#0C120E] bg-white selection:bg-[#1A281E] selection:text-white">
-        <CurrencyProvider>
-          <SmoothScroll>
-            <Navbar />
-            <main id="main-content" tabIndex={-1}>
-              {children}
-            </main>
-            <Footer />
-            <ChatbotAssistant />
-          </SmoothScroll>
-        </CurrencyProvider>
+        <BlackFridayProvider>
+          <CurrencyProvider>
+            <SmoothScroll>
+              <Navbar />
+              <main id="main-content" tabIndex={-1}>
+                {children}
+              </main>
+              <Footer />
+              <ChatbotAssistant />
+              <BlackFridayIntroPopup />
+            </SmoothScroll>
+          </CurrencyProvider>
+        </BlackFridayProvider>
       </body>
     </html>
   );

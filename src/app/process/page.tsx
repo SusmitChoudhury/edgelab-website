@@ -78,7 +78,7 @@ export default function ProcessPage() {
   ];
 
   return (
-    <div className="pt-32 pb-24 bg-white text-[#0C120E] min-h-screen">
+    <div className="pt-40 pb-24 bg-white text-[#0C120E] min-h-screen">
       {/* Radiant Olive Ambient Wash */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-gradient-to-b from-[#E8F0EA] via-[#F0F4F1]/40 to-transparent rounded-full blur-[130px] pointer-events-none" />
 

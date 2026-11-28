@@ -19,7 +19,7 @@ import { BRAND, CONTACT, SITE_URL, WORKSPACE_IMAGES, getWhatsAppUrl } from '@/co
 
 export default function AboutPage() {
   return (
-    <div className="pt-32 pb-24 bg-white text-[#212413] min-h-screen">
+    <div className="pt-40 pb-24 bg-white text-[#212413] min-h-screen">
       {/* Subtle Background Lighting */}
       <div 
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-gradient-to-b from-[#F2F5ED] via-[#F9FAF8] to-transparent rounded-full blur-[140px] pointer-events-none" 
