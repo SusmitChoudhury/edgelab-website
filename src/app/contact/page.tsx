@@ -29,11 +29,11 @@ function ContactFormInner() {
   const ultimateTier = pricingTiers.find((t) => t.id === 'ultimate');
 
   const budgetTiers = [
-    `Starter (${starterTier?.price || '$279.30'} · 30% OFF)`,
-    `Business Plus (${businessPlusTier?.price || '$629.30'} · 30% OFF · 3 Mo Care)`,
-    `EdgeCare (${edgeCareTier?.price || '$1,049.30'} · 30% OFF · 6 Mo Care)`,
-    `EdgeLab Ultimate (${ultimateTier?.price || '$1,749.30'} · 30% OFF · Lifetime)`,
-    'Custom Project Scope (30% OFF Till 2 Dec)',
+    `Starter (${starterTier?.price || '$399'} one-time)`,
+    `Business Plus (${businessPlusTier?.price || '$899'} — 3 Mo Free Care)`,
+    `EdgeCare (${edgeCareTier?.price || '$1,499'} — 6 Mo Free Care)`,
+    `EdgeLab Ultimate (${ultimateTier?.price || '$2,499'} — Lifetime Free Care)`,
+    'Custom Project Scope',
   ];
 
   const selectableServices = [
@@ -49,27 +49,37 @@ function ContactFormInner() {
     'Website Maintenance & Technical Support',
   ];
 
+  const getBudgetIndexFromQuery = (query: string | null): number => {
+    if (!query) return 1;
+    const lower = query.toLowerCase();
+    if (lower.includes('starter')) return 0;
+    if (lower.includes('business') || lower.includes('plus')) return 1;
+    if (lower.includes('edgecare') || lower.includes('care')) return 2;
+    if (lower.includes('ultimate')) return 3;
+    return 1;
+  };
+
   const [name, setName] = useState('');
   const [business, setBusiness] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [selectedServices, setSelectedServices] = useState<string[]>(['Website Engineering']);
-  const [selectedBudgetIndex, setSelectedBudgetIndex] = useState(1);
+  const [selectedBudgetIndex, setSelectedBudgetIndex] = useState(() =>
+    getBudgetIndexFromQuery(selectedPackageFromQuery)
+  );
+  const [prevPackageQuery, setPrevPackageQuery] = useState(selectedPackageFromQuery);
+  if (selectedPackageFromQuery !== prevPackageQuery) {
+    setPrevPackageQuery(selectedPackageFromQuery);
+    if (selectedPackageFromQuery) {
+      setSelectedBudgetIndex(getBudgetIndexFromQuery(selectedPackageFromQuery));
+    }
+  }
   const budget = budgetTiers[selectedBudgetIndex] || budgetTiers[1];
   const [timeline, setTimeline] = useState('Standard (2 to 4 weeks)');
   const [message, setMessage] = useState(
     selectedPackageFromQuery ? `Interested in package: ${selectedPackageFromQuery}` : ''
   );
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (!selectedPackageFromQuery) return;
-    const lower = selectedPackageFromQuery.toLowerCase();
-    if (lower.includes('starter')) setSelectedBudgetIndex(0);
-    else if (lower.includes('business') || lower.includes('plus')) setSelectedBudgetIndex(1);
-    else if (lower.includes('edgecare') || lower.includes('care')) setSelectedBudgetIndex(2);
-    else if (lower.includes('ultimate')) setSelectedBudgetIndex(3);
-  }, [selectedPackageFromQuery]);
 
   const toggleService = (srv: string) => {
     if (selectedServices.includes(srv)) {
@@ -104,7 +114,7 @@ Hi EdgeLab, I have submitted our project brief and would like to connect with a 
   };
 
   return (
-    <div className="pt-40 pb-24 bg-white text-[#212413] min-h-screen">
+    <div className="pt-32 pb-24 bg-white text-[#212413] min-h-screen">
       {/* Radiant Forest Ambient Wash */}
       <div 
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-gradient-to-b from-[#F2F5ED] via-[#F9FAF8] to-transparent rounded-full blur-[140px] pointer-events-none" 
@@ -114,9 +124,9 @@ Hi EdgeLab, I have submitted our project brief and would like to connect with a 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Page Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3EDE0] border border-[#161513] text-xs font-mono font-bold uppercase tracking-wider text-[#C43E26] mb-4 shadow-2xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C43E26] animate-pulse" />
-            <span>BLACK FRIDAY 30% OFF · TILL 2 DEC · *ADDITIONAL COST INCLUDED</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2F5ED] border border-[#C2D5C8] text-xs font-mono font-bold uppercase tracking-wider text-[#444F24] mb-4 shadow-2xs">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#AD8820] animate-pulse" />
+            <span>DISCUSS YOUR PROJECT</span>
           </div>
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-[#212413] tracking-tight leading-[1.05] mb-6">
             Direct access to our <span className="italic font-light text-[#444F24]">directors.</span>

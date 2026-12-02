@@ -4,14 +4,10 @@ import React from 'react';
 import Link from 'next/link';
 import { BrandLogo } from '../ui/BrandLogo';
 import { BRAND, CONTACT, NAVIGATION_LINKS, SITE_URL, getWhatsAppUrl } from '@/config/site';
-import { BLACK_FRIDAY_SALE } from '@/config/currency';
-import { useBlackFriday } from '@/context/BlackFridayContext';
-import { ArrowUp, Mail, Phone, MessageSquare, Play } from 'lucide-react';
+import { ArrowUp, Mail, Phone, MessageSquare } from 'lucide-react';
 import { InstagramIcon } from '@/components/ui/InstagramIcon';
 
 export const Footer: React.FC = () => {
-  const { openIntro } = useBlackFriday();
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -35,37 +31,6 @@ export const Footer: React.FC = () => {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-[#AD8820]/8 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Sitewide Footer Black Friday Strip */}
-        {BLACK_FRIDAY_SALE.isActive && (
-          <div className="mb-12 p-4 sm:p-5 bg-[#F3EDE0] text-[#161513] border-2 border-[#161513] shadow-[6px_6px_0px_#C43E26] flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
-                <span className="px-2 py-0.5 bg-[#C43E26] text-[#F3EDE0]">30% OFF</span>
-                <span>LONGEST BLACK FRIDAY SALE · TILL 2 DECEMBER</span>
-              </div>
-              <p className="text-xs font-mono text-[#2A361B] font-semibold">
-                All plans at 30% OFF ({BLACK_FRIDAY_SALE.additionalCostNote}) — apply before 2 December.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={openIntro}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#EFE0BA] border border-[#161513] text-[#161513] font-mono text-xs font-bold transition-colors cursor-pointer"
-              >
-                <Play className="w-3 h-3 fill-current text-[#C43E26]" />
-                <span>Replay Sale Film</span>
-              </button>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#161513] hover:bg-[#2A361B] text-[#F3EDE0] font-mono text-xs font-bold transition-colors"
-              >
-                <span>See 30% Off Plans →</span>
-              </Link>
-            </div>
-          </div>
-        )}
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
           {/* Brand Info (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
@@ -126,7 +91,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
                 <a
-                  href={getWhatsAppUrl("Hi EdgeLab, I'd like to claim the 30% Black Friday Sale.")}
+                  href={getWhatsAppUrl("Hi EdgeLab, I'd like to get in touch.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-[#AD8820] hover:text-white transition-colors font-medium font-mono"

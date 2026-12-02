@@ -111,7 +111,7 @@ Hi EdgeLab, I ran my backend estimates on your calculator and want to discuss ho
       {/* ─────────────────────────────────────────────────────────────
           1. Hero Section
       ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-40 pb-16 bg-[#122311] text-white overflow-hidden">
+      <section className="relative pt-32 pb-16 bg-[#122311] text-white overflow-hidden">
         {/* Subtle Ambient Radial Lighting */}
         <div 
           className="absolute top-0 right-1/4 w-[600px] h-[350px] bg-[#444F24]/30 rounded-full blur-[140px] pointer-events-none" 
@@ -545,39 +545,36 @@ Hi EdgeLab, I ran my backend estimates on your calculator and want to discuss ho
                   </button>
                 </div>
 
-                {/* Conditional Display of Black Friday 30% OFF & 18% Cloudflare Offer */}
+                {/* Conditional Display of the 18% EdgeLab Promotion */}
                 {hostingSelection === 'free' ? (
-                  <div className="p-4 rounded-2xl bg-[#F3EDE0] border-2 border-[#161513] text-xs text-[#161513]">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <span className="px-2 py-0.5 bg-[#C43E26] text-[#F3EDE0] font-mono font-bold text-[10px]">
-                        BLACK FRIDAY 30% OFF · TILL 2 DEC
-                      </span>
-                      <span className="px-2 py-0.5 bg-[#161513] text-[#E8C067] font-mono font-bold text-[10px]">
-                        BEATS 18% CF OFFER
+                  <div className="p-4 rounded-2xl bg-[#F2F5ED] border border-[#C2D5C8] text-xs text-[#212413]">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="px-2 py-0.5 rounded-full bg-[#AD8820] text-white font-mono font-bold text-[10px]">
+                        EDGELAB 18% PROMOTION
                       </span>
                     </div>
-                    <p className="font-semibold text-sm text-[#161513] mb-1">
-                      Pair Cloudflare Workers Free hosting with our Longest Black Friday Sale (30% OFF all plans till 2 December — *additional cost included).
+                    <p className="font-semibold text-sm text-[#444F24] mb-1">
+                      Choose eligible Cloudflare Workers Free hosting and receive 18% off the qualifying EdgeLab service fee on purchases above {cloudflarePromo.qualifyingThresholdFormatted}.
                     </p>
-                    <p className="text-xs text-[#2A361B] mb-3">
-                      Applied to our <strong>Business Plus</strong> package ({cloudflarePromo.baseFormatted} regular fee):
+                    <p className="text-xs text-[#565F45] mb-3">
+                      Applied to our <strong>Business Plus</strong> package ({cloudflarePromo.baseFormatted} base fee):
                     </p>
-                    <div className="bg-white p-3 rounded-xl border border-[#161513]/20 font-mono text-xs space-y-1 mb-3">
+                    <div className="bg-white p-3 rounded-xl border border-[#D8E4DC] font-mono text-xs space-y-1 mb-3">
                       <div className="flex justify-between">
-                        <span className="text-[#565F45]">Regular Package Fee:</span>
-                        <span className="line-through text-[#6B6559]">{cloudflarePromo.baseFormatted}</span>
+                        <span className="text-[#565F45]">Base Package Fee:</span>
+                        <span>{cloudflarePromo.baseFormatted}</span>
                       </div>
-                      <div className="flex justify-between text-[#565F45]">
-                        <span>Standard 18% CF Workers Offer:</span>
+                      <div className="flex justify-between text-[#AD8820] font-bold">
+                        <span>18% Promotional Discount:</span>
+                        <span>- {cloudflarePromo.discountAmountFormatted}</span>
+                      </div>
+                      <div className="flex justify-between pt-1 border-t border-[#E4E8DE] text-[#444F24] font-bold text-sm">
+                        <span>Final Qualifying Fee:</span>
                         <span>{cloudflarePromo.discountedPriceFormatted}</span>
                       </div>
-                      <div className="flex justify-between pt-1 border-t border-[#E4E8DE] text-[#C43E26] font-bold text-sm">
-                        <span>Black Friday 30% OFF Fee:</span>
-                        <span>{cloudflarePromo.blackFridayPriceFormatted}</span>
-                      </div>
                     </div>
-                    <p className="text-[11px] text-[#2A361B] leading-relaxed font-medium">
-                      *Note: First 3 months of running cost remain free. After 3 months, Black Friday 30% off running cost is {monthlyRunningCost}/month (*additional cost included). Free hosting has limits, and external provider costs may apply.
+                    <p className="text-[11px] text-[#7A846B] leading-relaxed">
+                      *Note: The first 3 months of running cost remain included. Standard running cost of {monthlyRunningCost}/month begins after 3 months. This discount is an EdgeLab agency promotion, not a discount provided by Cloudflare. Free hosting has limits, and external provider costs (such as databases or third-party APIs) may still apply.
                     </p>
                   </div>
                 ) : hostingSelection === 'paid' ? (

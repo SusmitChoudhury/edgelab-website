@@ -90,10 +90,10 @@ export const CloudflareCampaignSection: React.FC = () => {
                 <div className="p-3.5 rounded-2xl bg-[#181B24] border border-white/10 text-xs space-y-1.5">
                   <div className="flex items-center gap-2 text-white font-semibold">
                     <ShieldCheck className="w-4 h-4 text-[#AD8820] shrink-0" />
-                    <span>Black Friday 30% OFF Active (Till 2 Dec)</span>
+                    <span>Special EdgeLab Promotion</span>
                   </div>
                   <p className="text-[11px] text-[#B6BBD9] leading-relaxed">
-                    Standard Cloudflare Workers Free promo offers <strong className="text-white">18% off</strong> Business Plus ({cloudflarePromo.discountedPriceFormatted}), and during our <strong className="text-[#E8C067]">Longest Black Friday Sale till 2 December</strong> you get <strong className="text-white">30% OFF</strong> (<span className="text-[#E8C067] font-bold">{cloudflarePromo.blackFridayPriceFormatted}</span>, *additional cost included).
+                    Select eligible Cloudflare Workers Free hosting with Business Plus and receive <strong className="text-white">18% off</strong> our qualifying service fee (<span className="text-[#AD8820] font-bold">{cloudflarePromo.discountedPriceFormatted}</span>).
                   </p>
                 </div>
               </div>

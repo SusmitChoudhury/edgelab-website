@@ -6,15 +6,12 @@ import { usePathname } from 'next/navigation';
 import { BrandLogo } from '../ui/BrandLogo';
 import { CurrencySwitcher } from '../ui/CurrencySwitcher';
 import { NAVIGATION_LINKS, getWhatsAppUrl, CONTACT } from '@/config/site';
-import { BLACK_FRIDAY_SALE } from '@/config/currency';
-import { useBlackFriday } from '@/context/BlackFridayContext';
-import { MessageSquare, ArrowRight, Menu, X, Phone, Play } from 'lucide-react';
+import { MessageSquare, ArrowRight, Menu, X, Phone } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { openIntro } = useBlackFriday();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,49 +41,11 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#122311]/95 backdrop-blur-xl border-b border-[#444F24]/40 shadow-md'
-          : 'bg-[#122311] backdrop-blur-md border-b border-[#444F24]/30'
+          ? 'bg-[#122311]/95 backdrop-blur-xl border-b border-[#444F24]/40 py-3 shadow-md'
+          : 'bg-[#122311] backdrop-blur-md border-b border-[#444F24]/30 py-3.5 sm:py-4'
       }`}
     >
-      {/* ── Site-Wide Longest Black Friday Sale Ribbon (Warm Editorial Print Aesthetic) ── */}
-      {BLACK_FRIDAY_SALE.isActive && (
-        <div className="bg-[#F3EDE0] text-[#161513] border-b border-[#161513]">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-xs font-mono">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="px-2 py-0.5 bg-[#C43E26] text-[#F3EDE0] font-bold uppercase tracking-wider shrink-0">
-                30% OFF
-              </span>
-              <span className="font-bold truncate">
-                Longest Black Friday Sale till 2 December
-              </span>
-              <span className="hidden md:inline text-[#2A361B] font-semibold shrink-0">
-                · All Plans 30% Off ({BLACK_FRIDAY_SALE.additionalCostNote})
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={openIntro}
-                className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 border border-[#161513] bg-white hover:bg-[#EFE0BA] text-[#161513] font-bold transition-colors cursor-pointer"
-                title="Replay Black Friday Sale Animation"
-              >
-                <Play className="w-2.5 h-2.5 fill-current text-[#C43E26]" />
-                <span>Sale Film</span>
-              </button>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center gap-1 font-bold text-[#C43E26] hover:text-[#161513] underline underline-offset-2 transition-colors whitespace-nowrap"
-              >
-                <span>View 30% Off Plans</span>
-                <ArrowRight className="w-3 h-3" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${isScrolled ? 'py-2.5' : 'py-3 sm:py-3.5'}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           
           {/* ── Left Zone: Brand Logo ── */}
@@ -101,25 +60,15 @@ export const Navbar: React.FC = () => {
           >
             {NAVIGATION_LINKS.map((link) => {
               const isActive = pathname === link.href;
-              const isPricing = link.href === '/pricing';
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-[13px] xl:text-sm font-semibold transition-all tracking-tight relative py-1 px-1 whitespace-nowrap group inline-flex items-center gap-1.5 ${
-                    isActive
-                      ? 'text-white'
-                      : isPricing
-                        ? 'text-[#F3EDE0] hover:text-white'
-                        : 'text-[#B6BBD9] hover:text-white'
+                  className={`text-[13px] xl:text-sm font-semibold transition-all tracking-tight relative py-1 px-1 whitespace-nowrap group ${
+                    isActive ? 'text-white' : 'text-[#B6BBD9] hover:text-white'
                   }`}
                 >
                   <span>{link.name}</span>
-                  {isPricing && BLACK_FRIDAY_SALE.isActive && (
-                    <span className="px-1.5 py-0.5 rounded bg-[#C43E26] text-[#F3EDE0] text-[9px] font-mono font-bold uppercase tracking-wider">
-                      -30%
-                    </span>
-                  )}
                   <span
                     className={`absolute bottom-0 left-1 right-1 h-0.5 bg-[#AD8820] transition-all duration-300 rounded-full ${
                       isActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100'
@@ -137,7 +86,7 @@ export const Navbar: React.FC = () => {
 
             {/* Quick WhatsApp Link */}
             <a
-              href={getWhatsAppUrl("Hi EdgeLab, I'd like to claim the 30% Black Friday Sale (till 2 Dec) for our digital presence.")}
+              href={getWhatsAppUrl("Hi EdgeLab, I'd like to discuss building our digital presence.")}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Direct WhatsApp Consultation"
@@ -164,10 +113,10 @@ export const Navbar: React.FC = () => {
 
             {/* Quick Start Button */}
             <Link
-              href="/pricing"
-              className="px-3 py-1.5 text-xs font-bold text-[#F3EDE0] bg-[#C43E26] rounded-full shadow-xs whitespace-nowrap"
+              href="/contact"
+              className="px-3 py-1.5 text-xs font-bold text-white bg-[#444F24] rounded-full shadow-xs whitespace-nowrap"
             >
-              30% Off
+              Discuss
             </Link>
 
             {/* Hamburger Toggle */}
@@ -188,27 +137,6 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-full h-[calc(100dvh-100%)] bg-[#0D0F14]/98 backdrop-blur-2xl border-t border-white/10 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto z-50 animate-fadeIn pb-28">
           <div className="space-y-3 pt-2">
-            {/* Mobile Black Friday Callout */}
-            {BLACK_FRIDAY_SALE.isActive && (
-              <div className="p-3 rounded-xl bg-[#F3EDE0] text-[#161513] border border-[#161513] flex items-center justify-between gap-2">
-                <div className="text-xs font-mono">
-                  <div className="font-bold text-[#C43E26]">30% OFF ALL PLANS · TILL 2 DEC</div>
-                  <div className="text-[11px] font-semibold text-[#2A361B]">*Additional cost included</div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openIntro();
-                  }}
-                  className="px-2.5 py-1.5 bg-[#161513] text-[#F3EDE0] text-[10px] font-mono font-bold inline-flex items-center gap-1 shrink-0"
-                >
-                  <Play className="w-2.5 h-2.5 fill-current" />
-                  <span>Watch Film</span>
-                </button>
-              </div>
-            )}
-
             {/* Mobile Drawer Currency Switcher Row */}
             <div className="flex items-center justify-between py-2 px-3 mb-2 rounded-xl bg-white/5 border border-white/10">
               <span className="text-xs font-mono text-[#B6BBD9] font-medium">Select Currency:</span>
@@ -222,7 +150,6 @@ export const Navbar: React.FC = () => {
             {NAVIGATION_LINKS.map((link) => {
               const isActive = pathname === link.href;
               const isCalculator = link.href === '/cloudflare-workers-calculator';
-              const isPricing = link.href === '/pricing';
               return (
                 <Link
                   key={link.name}
@@ -238,11 +165,6 @@ export const Navbar: React.FC = () => {
                     {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#AD8820]" />}
                     <span>{link.name}</span>
                   </div>
-                  {isPricing && BLACK_FRIDAY_SALE.isActive && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#C43E26] text-[#F3EDE0] text-[10px] font-mono font-bold tracking-wider uppercase">
-                      30% OFF
-                    </span>
-                  )}
                   {isCalculator && (
                     <span className="px-2 py-0.5 rounded-full bg-[#F6821F] text-white text-[10px] font-mono font-bold tracking-wider uppercase">
                       18% OFF
@@ -264,7 +186,7 @@ export const Navbar: React.FC = () => {
             </Link>
 
             <a
-              href={getWhatsAppUrl("Hi EdgeLab, I want to claim the 30% Black Friday Sale (till 2 Dec).")}
+              href={getWhatsAppUrl("Hi EdgeLab, I want to discuss building our digital presence.")}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 py-3.5 text-sm font-mono font-medium text-white bg-[#181B24] border border-white/10 rounded-xl hover:bg-[#232733] transition-all"
@@ -293,7 +215,7 @@ export const Navbar: React.FC = () => {
         aria-label="Mobile Quick Action Bar"
       >
         <a
-          href={getWhatsAppUrl("Hi EdgeLab, I'd like to claim the 30% Black Friday Sale till 2 December.")}
+          href={getWhatsAppUrl("Hi EdgeLab, I'd like to discuss a project on WhatsApp.")}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-3 rounded-full bg-[#181B24] border border-white/10 text-white text-xs font-mono font-semibold active:scale-95 transition-all shadow-xs"
@@ -303,11 +225,11 @@ export const Navbar: React.FC = () => {
         </a>
 
         <Link
-          href="/pricing"
-          className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-3 rounded-full bg-[#C43E26] border border-[#161513] text-[#F3EDE0] text-xs font-bold active:scale-95 transition-all shadow-md"
+          href="/contact"
+          className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-3 rounded-full bg-[#444F24] border border-[#52602c] text-white text-xs font-bold active:scale-95 transition-all shadow-md"
         >
-          <span>30% Off Plans</span>
-          <ArrowRight className="w-3.5 h-3.5" />
+          <span>Discuss Project</span>
+          <ArrowRight className="w-3.5 h-3.5 text-[#B6BBD9]" />
         </Link>
       </div>
     </header>

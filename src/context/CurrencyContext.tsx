@@ -16,8 +16,7 @@ import {
   formatCurrency,
   getPricingTiers,
   getCloudflarePromo,
-  getBlackFridayMonthlyRunningCost,
-  BLACK_FRIDAY_SALE,
+  MONTHLY_RUNNING_COSTS,
   PricingTierData,
 } from '@/config/currency';
 
@@ -29,9 +28,6 @@ interface CurrencyContextType {
   pricingTiers: PricingTierData[];
   cloudflarePromo: ReturnType<typeof getCloudflarePromo>;
   monthlyRunningCost: string;
-  regularMonthlyRunningCost: string;
-  blackFridaySale: typeof BLACK_FRIDAY_SALE;
-  blackFridayRunningCost: ReturnType<typeof getBlackFridayMonthlyRunningCost>;
   isPulsing: boolean;
   hasInteracted: boolean;
   onSwitcherInteract: () => void;
@@ -55,21 +51,27 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   // Initialize from localStorage safely on client mount
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY) as Currency | null;
-      if (stored && SUPPORTED_CURRENCIES.includes(stored)) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setCurrencyState(stored);
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY) as Currency | null;
+        if (stored && SUPPORTED_CURRENCIES.includes(stored)) {
+          setCurrencyState(stored);
+        }
+        if (sessionStorage.getItem(INTERACTION_SESSION_KEY) === 'true') {
+          setHasInteracted(true);
+        }
+        if (sessionStorage.getItem(ANIMATION_SESSION_KEY) === 'true') {
+          hasTriggeredRef.current = true;
+        }
+      } catch {
+        // Storage access blocked or restricted
       }
-      if (sessionStorage.getItem(INTERACTION_SESSION_KEY) === 'true') {
-        setHasInteracted(true);
-      }
-      if (sessionStorage.getItem(ANIMATION_SESSION_KEY) === 'true') {
-        hasTriggeredRef.current = true;
-      }
-    } catch {
-      // Storage access blocked or restricted
-    }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const onSwitcherInteract = useCallback(() => {
@@ -164,14 +166,10 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const pricingTiers = useMemo(() => getPricingTiers(currency), [currency]);
   const cloudflarePromo = useMemo(() => getCloudflarePromo(currency), [currency]);
-  const blackFridayRunningCost = useMemo(
-    () => getBlackFridayMonthlyRunningCost(currency),
+  const monthlyRunningCost = useMemo(
+    () => formatCurrency(MONTHLY_RUNNING_COSTS[currency], currency),
     [currency]
   );
-  const monthlyRunningCost = BLACK_FRIDAY_SALE.isActive
-    ? blackFridayRunningCost.saleFormatted
-    : blackFridayRunningCost.regularFormatted;
-  const regularMonthlyRunningCost = blackFridayRunningCost.regularFormatted;
 
   return (
     <CurrencyContext.Provider
@@ -183,9 +181,6 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         pricingTiers,
         cloudflarePromo,
         monthlyRunningCost,
-        regularMonthlyRunningCost,
-        blackFridaySale: BLACK_FRIDAY_SALE,
-        blackFridayRunningCost,
         isPulsing,
         hasInteracted,
         onSwitcherInteract,

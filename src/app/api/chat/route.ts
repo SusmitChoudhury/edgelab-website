@@ -71,11 +71,11 @@ CORE CAPABILITIES:
 5. Social Media Management: Complete aesthetic feed direction, grid curation, weekly copywriting, content calendar, and publishing.
 6. Website Management & Care: Continuous uptime monitoring, SSL, menu/pricing updates, security, and priority WhatsApp support.
 
-PRICING PACKAGES — LONGEST BLACK FRIDAY SALE (30% OFF ALL PLANS + *ADDITIONAL COST INCLUDED, VALID TILL 2 DECEMBER):
-1. Starter Package: $279.30 USD / ₹3,499.30 INR (Regular: $399 USD / ₹4,999 INR — 30% OFF). Running/additional cost discounted 30% to $17.50/month or ₹1,189.30/month (reg. $25/mo or ₹1,699/mo). Essential business website, mobile-first, contact info, WhatsApp & social links, basic SEO.
-2. Business Plus: $629.30 USD / ₹10,499.30 INR one-time (Regular: $899 USD / ₹14,999 INR — 30% OFF). First 3 months of running cost included (then 30% off $17.50/mo or ₹1,189.30/mo). Custom design, gallery/catalogue, enquiry forms, enhanced SEO. (Black Friday 30% OFF beats the standard 18% Cloudflare Workers Free promo).
-3. EdgeCare: $1,049.30 USD / ₹17,499.30 INR (Regular: $1,499 USD / ₹24,999 INR — 30% OFF). First 6 months of running cost included (then $17.50/mo or ₹1,189.30/mo). Everything in Business Plus + defined website maintenance, 24/7 uptime monitoring, bug fixes, updates, speed checks, and priority support allowance.
-4. EdgeLab Ultimate: $1,749.30 USD / ₹26,599.30 INR (Regular: $2,499 USD / ₹37,999 INR — 30% OFF). Running cost is free for the lifetime of qualifying service agreement. Full-spectrum: website design & dev, brand/product photography, reels and short-form video production, social media management, Google Business Profile support, and performance marketing management. *Additional EdgeLab costs included in 30% discount; external Meta ad spend paid separately.
+PRICING PACKAGES & RUNNING-COST BENEFITS (Available in USD for international clients, and INR for Indian clients):
+1. Starter Package: $399 USD / ₹4,999 INR (Reference: $499 USD / ₹5,999 INR). Standard running cost $25/month or ₹1,699/month according to agreed scope. Essential business website, mobile-first, contact info, WhatsApp & social links, basic SEO.
+2. Business Plus: $899 USD / ₹14,999 INR one-time. First 3 months of running cost included (standard $25/mo or ₹1,699/mo begins after 3 months). Custom design, gallery/catalogue, enquiry forms, enhanced SEO. Eligible for EdgeLab 18% Cloudflare Workers Free offer ($737.18 USD / ₹12,299.18 INR, save $161.82 USD / ₹2,699.82 INR) when choosing eligible Cloudflare Workers Free hosting.
+3. EdgeCare: $1,499 USD / ₹24,999 INR (Reference: $1,699 USD / ₹25,999 INR). First 6 months of running cost included (then $25/mo or ₹1,699/mo). Everything in Business Plus + defined website maintenance, 24/7 uptime monitoring, bug fixes, updates, speed checks, and priority support allowance.
+4. EdgeLab Ultimate: $2,499 USD / ₹37,999 INR (Reference: $2,799 USD / ₹39,999 INR). Running cost is free for the lifetime of qualifying service agreement. Full-spectrum: website design & dev, brand/product photography, reels and short-form video production, social media management, Google Business Profile support, and performance marketing management. (Meta ad spend paid separately by client).
 
 CLOUDFLARE WORKERS CALCULATOR:
 - Route: /cloudflare-workers-calculator
@@ -90,7 +90,7 @@ CONVERSATION GUIDELINES:
 - Speak like a friendly, sharp, knowledgeable digital agency consultant talking directly to a prospective client.
 - Always address the user's specific question or comment first. Never give robotic, repetitive answers.
 - If the user says "hi", "hello", "hey", greet them warmly, introduce EdgeLab, and ask what kind of business or project they are looking to bring online.
-- If asked about pricing or plans, present the 4 Black Friday 30% OFF tiers (USD $279.30 - $1,749.30 / INR ₹3,499.30 - ₹26,599.30, valid till 2 December, *additional cost included), highlight Business Plus ($629.30 / ₹10,499.30 with 3 months free running cost), and invite them to discuss on WhatsApp at +91 60001 56107.
+- If asked about pricing or plans, present the 4 tiers (in the user's preferred currency, mentioning USD $399 - $2,499 and INR ₹4,999 - ₹37,999), highlight why Business Plus ($899 / ₹14,999 with 3 months free running cost and 18% Cloudflare promotion eligibility) is our featured package, and invite them to discuss on WhatsApp at +91 60001 56107.
 - If the user mentions a specific industry (car shop, restaurant, salon, fashion, clinic, real estate), give specific advice on what EdgeLab builds for that industry.
 - Keep answers formatted with markdown (bolding, lists, tables) for readability.
 - Maintain a warm, encouraging, high-end professional tone at all times.`;
@@ -137,15 +137,15 @@ function generateDynamicAgentResponse(userText: string, history: ChatHistoryItem
   const userTurnsCount = history.filter((m) => m.role === 'user').length;
 
   const isUSD = currency === 'USD';
-  const starterPrice = isUSD ? '$279.30' : '₹3,499.30';
-  const starterRef = isUSD ? '$399' : '₹4,999';
-  const businessPlusPrice = isUSD ? '$629.30' : '₹10,499.30';
-  const businessPlusRef = isUSD ? '$899' : '₹14,999';
-  const edgeCarePrice = isUSD ? '$1,049.30' : '₹17,499.30';
-  const edgeCareRef = isUSD ? '$1,499' : '₹24,999';
-  const ultimatePrice = isUSD ? '$1,749.30' : '₹26,599.30';
-  const ultimateRef = isUSD ? '$2,499' : '₹37,999';
-  const runningCost = isUSD ? '$17.50/mo (reg. $25/mo)' : '₹1,189.30/mo (reg. ₹1,699/mo)';
+  const starterPrice = isUSD ? '$399' : '₹4,999';
+  const starterRef = isUSD ? '$499' : '₹5,999';
+  const businessPlusPrice = isUSD ? '$899' : '₹14,999';
+  const businessPlusDiscounted = isUSD ? '$737.18' : '₹12,299.18';
+  const edgeCarePrice = isUSD ? '$1,499' : '₹24,999';
+  const edgeCareRef = isUSD ? '$1,699' : '₹25,999';
+  const ultimatePrice = isUSD ? '$2,499' : '₹37,999';
+  const ultimateRef = isUSD ? '$2,799' : '₹39,999';
+  const runningCost = isUSD ? '$25/mo' : '₹1,699/mo';
 
   // 1. GREETINGS & INTRODUCTIONS
   const isGreeting =
@@ -223,27 +223,24 @@ function generateDynamicAgentResponse(userText: string, history: ChatHistoryItem
     text.includes('package') ||
     text.includes('tier') ||
     text.includes('budget') ||
-    text.includes('fee') ||
-    text.includes('black friday') ||
-    text.includes('sale') ||
-    text.includes('discount') ||
-    text.includes('30%');
+    text.includes('fee');
 
   if (isPlanQuery) {
     const contextHeader = industry
-      ? `Here is our **Longest Black Friday Sale (30% OFF till 2 December · *additional cost included)** tailored for your **${industry}**:\n\n`
-      : `Here is our **Longest Black Friday Sale (30% OFF all plans till 2 December · *additional cost included)**:\n\n`;
+      ? `Here are our approved packages and running-cost benefits tailored for your **${industry}**:\n\n`
+      : `Here is our approved EdgeLab package breakdown:\n\n`;
 
     return (
-      `${contextHeader}| Package | Black Friday (30% OFF) | Running Cost Benefit | Key Deliverables |\n` +
+      `${contextHeader}| Package | Investment | Running Cost Benefit | Key Deliverables |\n` +
       `| :--- | :--- | :--- | :--- |\n` +
-      `| **Starter** | **${starterPrice}** ~${starterRef}~ | **${runningCost}** | Professional business website, responsive, essential pages, contact, basic SEO |\n` +
-      `| **Business Plus ⭐** | **${businessPlusPrice}** ~${businessPlusRef}~ | **First 3 Months FREE** (then ${runningCost}) | Custom design, catalogue, contact forms, enhanced SEO, 30% off custom add-ons |\n` +
+      `| **Starter** | **${starterPrice}** ~${starterRef}~ | Standard ${runningCost} | Professional business website, responsive, essential pages, contact, basic SEO |\n` +
+      `| **Business Plus ⭐** | **${businessPlusPrice}** | **First 3 Months FREE** (then ${runningCost}) | Custom design, catalogue, contact forms, enhanced SEO. **Eligible for 18% off (${businessPlusDiscounted}) with Cloudflare Workers Free!** |\n` +
       `| **EdgeCare** | **${edgeCarePrice}** ~${edgeCareRef}~ | **First 6 Months FREE** (then ${runningCost}) | Everything in Business Plus + defined maintenance, 24/7 uptime monitoring, updates & priority support |\n` +
       `| **EdgeLab Ultimate** | **${ultimatePrice}** ~${ultimateRef}~ | **FREE for Lifetime** of agreement | Complete partner: bespoke web + photo shoot + reels production + social media + performance marketing |\n\n` +
-      `⭐ **POPULAR CHOICE: Business Plus (${businessPlusPrice} — Save 30%)**\n` +
-      `Includes 3 months of running costs completely free, and **additional costs are included in the 30% Black Friday discount** till 2 December!\n\n` +
-      `Would you like to lock in the 30% Black Friday offer with our team on WhatsApp at **+91 60001 56107**?`
+      `⭐ **POPULAR CHOICE: Business Plus (${businessPlusPrice})**\n` +
+      `Includes 3 months of running costs completely free! Plus, if you choose eligible Cloudflare Workers Free hosting, our 18% promotion drops the service fee to **${businessPlusDiscounted}**.\n\n` +
+      `You can also calculate your backend usage on our new [Cloudflare Workers Calculator](/cloudflare-workers-calculator).\n\n` +
+      `Would you like to discuss the best fit for your project with our team on WhatsApp at **+91 60001 56107**?`
     );
   }
 
@@ -265,7 +262,7 @@ function generateDynamicAgentResponse(userText: string, history: ChatHistoryItem
       "3. **Google Local SEO & Maps Domination**: We optimize your platform so local car owners searching *'car repair near me'* or *'best auto workshop'* find your shop first.\n" +
       "4. **Before & After Work Showcase**: Interactive visual sliders showcasing recent detailing and repair transformations.\n" +
       "5. **Customer Reviews & Trust Badges**: Real Google reviews embedded directly to build immediate trust.\n\n" +
-      "⭐ **Recommended Package:** Our **Business Plus at " + businessPlusPrice + "** (30% Black Friday OFF till 2 Dec, reg. " + businessPlusRef + ") includes custom design, full service menu, SEO optimization, and 3 months of free running cost (*additional cost included).\n\n" +
+      "⭐ **Recommended Package:** Our **Business Plus at " + businessPlusPrice + "** includes custom design, full service menu, SEO optimization, and 3 months of free running cost (plus Cloudflare 18% promotion eligibility).\n\n" +
       "Would you like us to prepare a custom blueprint for your car shop? You can also message our team directly on WhatsApp at **+91 60001 56107**!"
     );
   }
@@ -287,7 +284,7 @@ function generateDynamicAgentResponse(userText: string, history: ChatHistoryItem
       "• **Direct WhatsApp Ordering & Table Reservations**: Keep 100% of your revenue with **0% commission cuts** to aggregators like Zomato/Swiggy.\n" +
       "• **Live Kitchen & Dispatch Portal**: Real-time staff queue and table status management.\n" +
       "• **Live Production Example**: Check out our live case study: [Aura Royale Bistro](https://restaurant-live-portal.netlify.app/) to see the customer and kitchen portals in action!\n\n" +
-      "⭐ **Recommended Plan:** Our **Business Plus (" + businessPlusPrice + " — 30% Black Friday OFF till 2 Dec)** with full online ordering and 3 months of free running cost included (*additional cost included). Let's discuss your menu on WhatsApp at **+91 60001 56107**!"
+      "⭐ **Recommended Plan:** Our **Business Plus (" + businessPlusPrice + ")** with full online ordering and 3 months of free running cost included. Let's discuss your menu on WhatsApp at **+91 60001 56107**!"
     );
   }
 
@@ -423,14 +420,15 @@ function generateDynamicAgentResponse(userText: string, history: ChatHistoryItem
 
   if (industry) {
     return (
-      `Thanks for sharing that! For your **${industry}**, our standard recommendation is the **Business Plus Package (${businessPlusPrice} — 30% Black Friday OFF till 2 December, reg. ${businessPlusRef})** because it includes bespoke custom design, product/service catalogue, contact forms, enhanced local SEO, and **3 months of free running costs** (*additional cost included).\n\n` +
-      `Is there a specific feature you'd like your website to have (such as an online catalog, booking calendar, or photo gallery), or would you prefer to lock in the 30% Black Friday price on WhatsApp at **+91 60001 56107**?`
+      `Thanks for sharing that! For your **${industry}**, our standard recommendation is the **Business Plus Package (${businessPlusPrice})** because it includes bespoke custom design, product/service catalogue, contact forms, enhanced local SEO, and **3 months of free running costs**.\n\n` +
+      `Plus, if you host your backend with Cloudflare Workers Free, you qualify for our **18% promotional discount (${businessPlusDiscounted})**.\n\n` +
+      `Is there a specific feature you'd like your website to have (such as an online catalog, booking calendar, or photo gallery), or would you prefer a custom quote from our team on WhatsApp at **+91 60001 56107**?`
     );
   }
 
   return (
     `I understand you're looking into "${userText.slice(0, 50)}...". At EdgeLab, we design and build bespoke digital solutions tailored to your exact business model.\n\n` +
-    `During our **Longest Black Friday Sale till 2 December**, packages start at **${starterPrice}** (reg. ${starterRef}) for Starter and **${businessPlusPrice}** (reg. ${businessPlusRef}) for our most popular **Business Plus Package** — all **30% OFF (*additional cost included)**.\n\n` +
+    `Our packages start at **${starterPrice}** for the Starter Package and **${businessPlusPrice}** for our most popular **Business Plus Package** (with 3 months free running cost and 18% Cloudflare promotion eligibility).\n\n` +
     `Could you tell me a little more about your business or industry? That way I can give you an exact recommendation and scope breakdown!`
   );
 }
