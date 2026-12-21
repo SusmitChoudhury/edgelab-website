@@ -11,7 +11,7 @@ export const Hero: React.FC = () => {
   const { cloudflarePromo } = useCurrency();
 
   return (
-    <section className="relative pt-24 pb-16 md:pt-36 md:pb-28 bg-[#0D0F14] text-white overflow-hidden">
+    <section className="edgelab-hero-stage relative pt-24 pb-16 md:pt-36 md:pb-28 bg-[#0D0F14] text-white overflow-hidden">
       {/* ── Multi-Color Ambient Lighting (Mist + Harvest + Cloudflare Orange + Forest) ── */}
       <div 
         className="absolute top-12 left-10 w-[500px] h-[400px] bg-[#B6BBD9]/10 rounded-full blur-[140px] pointer-events-none" 
@@ -128,14 +128,14 @@ export const Hero: React.FC = () => {
 
           {/* ── Right Column: Enlarged Hero Visual Asset (6 cols) ── */}
           <div className="lg:col-span-6 relative">
-            <div className="relative rounded-[1.75rem] sm:rounded-[2.5rem] overflow-hidden border border-[#B6BBD9]/30 hover:border-[#AD8820]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-[#16181F] aspect-[4/3] sm:aspect-[16/11] lg:aspect-[1/1] w-full min-h-[300px] sm:min-h-[460px] lg:min-h-[560px]">
+            <div className="relative rounded-[1.75rem] sm:rounded-[2.5rem] overflow-hidden border border-[#B6BBD9]/30 hover:border-[#3BB371]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-[#16181F] aspect-[4/3] sm:aspect-[16/11] lg:aspect-[1/1] w-full min-h-[300px] sm:min-h-[460px] lg:min-h-[560px]">
               <Image
-                src="/Image for the Website/Hero Section main image.png"
-                alt="EdgeLab Digital Solutions — Websites, Content and Performance Marketing"
+                src="/assets/showcase/hero-studio-v2.jpg"
+                alt="EdgeLab Studio — Bespoke Web Engineering, Visual Production & Performance Marketing"
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
+                className="object-cover object-center transition-transform duration-700 hover:scale-105"
               />
 
               {/* Multi-tone Ambient Vignette */}
