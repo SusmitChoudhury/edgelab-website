@@ -50,7 +50,7 @@ export const Navbar: React.FC = () => {
           
           {/* ── Left Zone: Brand Logo ── */}
           <div className="flex items-center gap-4 flex-shrink-0">
-            <BrandLogo size="md" href="/" withTagline={false} theme="dark" />
+            <BrandLogo size="md" href="/" withTagline={false} theme="dark" priority />
           </div>
 
           {/* ── Center Zone: Desktop Navigation (>= 1024px) ── */}
@@ -137,6 +137,13 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-full h-[calc(100dvh-100%)] bg-[#0D0F14]/98 backdrop-blur-2xl border-t border-white/10 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto z-50 animate-fadeIn pb-28">
           <div className="space-y-3 pt-2">
+            <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/10">
+              <BrandLogo size="sm" href="/" withTagline={false} theme="dark" />
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#3BB371] font-semibold">
+                Menu
+              </span>
+            </div>
+
             {/* Mobile Drawer Currency Switcher Row */}
             <div className="flex items-center justify-between py-2 px-3 mb-2 rounded-xl bg-white/5 border border-white/10">
               <span className="text-xs font-mono text-[#B6BBD9] font-medium">Select Currency:</span>

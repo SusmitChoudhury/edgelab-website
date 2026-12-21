@@ -7,6 +7,7 @@ import { Footer } from '@/components/layout/Footer';
 import { ChatbotAssistant } from '@/components/layout/ChatbotAssistant';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
 import { CurrencyProvider } from '@/context/CurrencyContext';
+import { BrandIntroOverlay } from '@/components/layout/BrandIntroOverlay';
 
 const sansFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -97,7 +98,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/favicon.ico', sizes: 'any' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -161,6 +162,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased text-[#0C120E] bg-white selection:bg-[#1A281E] selection:text-white">
         <CurrencyProvider>
+          <BrandIntroOverlay />
           <SmoothScroll>
             <Navbar />
             <main id="main-content" tabIndex={-1}>

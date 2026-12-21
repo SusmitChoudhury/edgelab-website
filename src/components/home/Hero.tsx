@@ -143,8 +143,14 @@ export const Hero: React.FC = () => {
 
               {/* Floating Top Badge with Mist & Harvest accents */}
               <div className="absolute top-5 left-5 right-5 flex items-center justify-between pointer-events-none">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D0F14]/85 backdrop-blur-md border border-[#B6BBD9]/30 text-[11px] font-mono text-[#B6BBD9] shadow-md">
-                  <span className="w-2 h-2 rounded-full bg-[#AD8820]" />
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0D0F14]/85 backdrop-blur-md border border-[#B6BBD9]/30 text-[11px] font-mono text-[#B6BBD9] shadow-md">
+                  <Image
+                    src="/assets/brand/logo-mark.png"
+                    alt="EdgeLab mark"
+                    width={370}
+                    height={436}
+                    className="h-3.5 w-auto object-contain shrink-0"
+                  />
                   <span>EDGELAB STUDIO & ENGINEERING</span>
                 </div>
                 <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6821F]/90 backdrop-blur-md text-[10px] font-mono font-bold text-white uppercase shadow-md">

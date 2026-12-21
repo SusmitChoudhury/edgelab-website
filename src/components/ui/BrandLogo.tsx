@@ -2,82 +2,99 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface BrandLogoProps {
   className?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
   variant?: 'full' | 'mark-only' | 'wordmark';
-  href?: string;
+  surface?: 'transparent' | 'white';
+  href?: string | null;
   withTagline?: boolean;
   theme?: 'light' | 'dark';
+  priority?: boolean;
 }
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
   size = 'md',
   variant = 'full',
+  surface = 'transparent',
   href = '#top',
   withTagline = false,
   theme = 'light',
+  priority = false,
 }) => {
-  const sizeClasses = {
-    sm: 'text-lg gap-2',
-    md: 'text-xl gap-2.5',
-    lg: 'text-2xl gap-3',
-  };
-
-  const markSizes = {
-    sm: 'w-7 h-7 text-xs',
-    md: 'w-8 h-8 text-sm',
-    lg: 'w-10 h-10 text-base',
-  };
-
   const isDark = theme === 'dark';
+  const useWhiteSurface = surface === 'white';
+
+  const wordmarkHeights = {
+    sm: 'h-6',
+    md: 'h-7 sm:h-8',
+    lg: 'h-9 sm:h-10',
+    xl: 'h-12 sm:h-14',
+  };
+
+  const markHeights = {
+    sm: 'h-7',
+    md: 'h-8',
+    lg: 'h-10 sm:h-11',
+    xl: 'h-14',
+  };
+
+  const isMarkOnly = variant === 'mark-only';
+
+  const logoSrc = isMarkOnly
+    ? useWhiteSurface
+      ? '/assets/brand/logo-mark-white.png'
+      : '/assets/brand/logo-mark.png'
+    : useWhiteSurface
+      ? '/assets/brand/logo-wordmark-white.png'
+      : '/assets/brand/logo-wordmark.png';
+
+  const logoWidth = isMarkOnly ? (useWhiteSurface ? 512 : 370) : useWhiteSurface ? 1136 : 1072;
+  const logoHeight = isMarkOnly ? (useWhiteSurface ? 512 : 436) : useWhiteSurface ? 343 : 295;
 
   const content = (
-    <div className={`group inline-flex items-center select-none ${sizeClasses[size]} ${className}`}>
-      {variant !== 'wordmark' && (
-        <div
-          className={`${markSizes[size]} relative flex items-center justify-center rounded-xl ${
-            isDark ? 'bg-[#0E1A11] border-[#10B981]/50' : 'bg-[#0B281B] border-[#10B981]/40'
-          } text-white font-bold tracking-tighter border shadow-sm transition-all duration-300 group-hover:scale-105 overflow-hidden`}
-        >
-          <div className="relative z-10 flex items-center font-mono">
-            <span className="text-[#34D399] font-extrabold">E</span>
-            <span className="text-white font-bold">L</span>
-          </div>
-          <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#10B981]" />
-        </div>
-      )}
+    <div className={`group inline-flex flex-col items-start select-none ${className}`}>
+      <div
+        className={`inline-flex items-center transition-transform duration-300 group-hover:scale-[1.03] ${
+          useWhiteSurface
+            ? `bg-white rounded-xl border border-black/5 shadow-xs ${
+                isMarkOnly ? 'p-1.5' : 'px-2.5 py-1.5'
+              }`
+            : ''
+        }`}
+      >
+        <Image
+          src={logoSrc}
+          alt={isMarkOnly ? 'EdgeLab' : 'EdgeLab Digital Solutions'}
+          width={logoWidth}
+          height={logoHeight}
+          priority={priority}
+          className={`${isMarkOnly ? markHeights[size] : wordmarkHeights[size]} w-auto object-contain block`}
+        />
+      </div>
 
-      {variant !== 'mark-only' && (
-        <div className="flex flex-col">
-          <div
-            className={`flex items-center tracking-tight font-sans font-bold ${
-              isDark ? 'text-white' : 'text-[#0B281B]'
-            }`}
-          >
-            <span>edge</span>
-            <span className="text-[#10B981] font-extrabold">Lab</span>
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#10B981] ml-0.5 mb-1" />
-          </div>
-          {withTagline && (
-            <span
-              className={`text-[10px] tracking-wider uppercase font-medium -mt-0.5 font-mono ${
-                isDark ? 'text-[#A7D3B5]' : 'text-[#5C7468]'
-              }`}
-            >
-              Your business, finally online.
-            </span>
-          )}
-        </div>
+      {withTagline && !isMarkOnly && (
+        <span
+          className={`text-[10px] tracking-[0.14em] uppercase font-medium mt-2 font-mono ${
+            isDark ? 'text-[#B6BBD9]/85' : 'text-[#565F45]'
+          }`}
+        >
+          Your business, finally online.
+        </span>
       )}
     </div>
   );
 
   if (href) {
     return (
-      <Link href={href} className="inline-flex focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1A5F44] rounded-lg">
+      <Link
+        href={href}
+        aria-label="EdgeLab Home"
+        className="inline-flex focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3BB371] rounded-lg"
+      >
         {content}
       </Link>
     );

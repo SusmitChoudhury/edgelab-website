@@ -1,12 +1,11 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import Image from 'next/image';
 import {
   MessageSquare,
   X,
   Send,
-  Sparkles,
-  Bot,
   User,
   RotateCcw,
   Phone,
@@ -283,13 +282,19 @@ export const ChatbotAssistant: React.FC = () => {
     { label: '📞 Connect with EdgeLab team', prompt: 'Connect me with the team on WhatsApp' },
   ];
 
-  // ─── Auto-open on first visit (Desktop only, never intrusive on mobile) ────
+  // ─── Auto-open on first visit (Desktop only, AFTER brand intro finishes) ────
   useEffect(() => {
     if (hasAutoOpened) return;
     if (typeof window !== 'undefined' && window.innerWidth < 768) return;
     const hasOpened = sessionStorage.getItem('edgelab-chat-opened');
-    if (!hasOpened) {
-      const timer = setTimeout(() => {
+    if (hasOpened) return;
+
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const scheduleOpen = (delayMs: number) => {
+      if (timer) return;
+      timer = setTimeout(() => {
         setIsOpen(true);
         setHasAutoOpened(true);
         sessionStorage.setItem('edgelab-chat-opened', 'true');
@@ -303,9 +308,19 @@ export const ChatbotAssistant: React.FC = () => {
             timestamp: Date.now(),
           },
         ]);
-      }, 2500); // 2.5 second delay after page load
-      return () => clearTimeout(timer);
-    }
+      }, delayMs);
+    };
+
+    const handleIntroComplete = () => scheduleOpen(2500);
+    window.addEventListener('edgelab:intro-complete', handleIntroComplete, { once: true });
+    // Safety fallback if intro overlay is ever bypassed or disabled
+    fallbackTimer = setTimeout(() => scheduleOpen(0), 6500);
+
+    return () => {
+      window.removeEventListener('edgelab:intro-complete', handleIntroComplete);
+      if (timer) clearTimeout(timer);
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+    };
   }, [hasAutoOpened]);
 
   // ─── Scroll to bottom on new messages ────────
@@ -414,7 +429,7 @@ export const ChatbotAssistant: React.FC = () => {
 
   return (
     <div
-      className="fixed bottom-[74px] right-3.5 sm:bottom-5 sm:right-5 z-[9999] flex flex-col items-end"
+      className="fixed bottom-[74px] right-3.5 sm:bottom-5 sm:right-5 z-[90] flex flex-col items-end"
       style={{ fontFamily: 'var(--font-sans), system-ui, sans-serif' }}
     >
       {/* ────── Chat Panel ────── */}
@@ -437,14 +452,18 @@ export const ChatbotAssistant: React.FC = () => {
           >
             <div className="flex items-center gap-2.5">
               <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold tracking-wider"
+                className="w-9 h-9 rounded-xl flex items-center justify-center bg-white border border-white/25 overflow-hidden shrink-0"
                 style={{
-                  background: 'linear-gradient(135deg, #059669 0%, #10B981 100%)',
-                  color: 'white',
-                  boxShadow: '0 4px 12px rgba(5, 150, 105, 0.5)',
+                  boxShadow: '0 4px 12px rgba(59, 179, 113, 0.35)',
                 }}
               >
-                <Sparkles className="w-4 h-4" />
+                <Image
+                  src="/assets/brand/logo-mark-white.png"
+                  alt="EdgeLab AI"
+                  width={512}
+                  height={512}
+                  className="w-8 h-8 object-contain"
+                />
               </div>
               <div>
                 <div className="text-[13px] font-bold text-white flex items-center gap-1.5">
@@ -503,14 +522,24 @@ export const ChatbotAssistant: React.FC = () => {
               >
                 {/* Avatar */}
                 <div
-                  className={`w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5 ${
+                  className={`w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center mt-0.5 overflow-hidden ${
                     msg.role === 'user'
                       ? 'bg-[#142017] text-white'
-                      : 'bg-gradient-to-br from-[#059669] to-[#10B981] text-white shadow-2xs'
+                      : 'bg-white border border-[#3BB371]/30 shadow-2xs'
                   }`}
                   style={{ fontSize: '10px' }}
                 >
-                  {msg.role === 'user' ? <User className="w-3 h-3" /> : <Bot className="w-3 h-3" />}
+                  {msg.role === 'user' ? (
+                    <User className="w-3 h-3" />
+                  ) : (
+                    <Image
+                      src="/assets/brand/logo-mark.png"
+                      alt="EdgeLab"
+                      width={370}
+                      height={436}
+                      className="h-4 w-auto object-contain"
+                    />
+                  )}
                 </div>
 
                 {/* Message Bubble */}
@@ -535,10 +564,15 @@ export const ChatbotAssistant: React.FC = () => {
             {isLoading && (
               <div className="flex gap-2.5">
                 <div
-                  className="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center bg-gradient-to-br from-[#059669] to-[#10B981] text-white mt-0.5"
-                  style={{ fontSize: '10px' }}
+                  className="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center bg-white border border-[#3BB371]/30 mt-0.5 overflow-hidden"
                 >
-                  <Bot className="w-3 h-3" />
+                  <Image
+                    src="/assets/brand/logo-mark.png"
+                    alt="EdgeLab"
+                    width={370}
+                    height={436}
+                    className="h-4 w-auto object-contain"
+                  />
                 </div>
                 <div className="px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-[#F2F7F4] border border-[#DFEAE3]">
                   <div className="flex items-center gap-1.5">
@@ -642,9 +676,14 @@ export const ChatbotAssistant: React.FC = () => {
           border: '1px solid #2B4533',
         }}
       >
-        <span className="relative flex h-2.5 w-2.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-80" />
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981]" />
+        <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
+          <Image
+            src="/assets/brand/logo-mark.png"
+            alt="EdgeLab"
+            width={370}
+            height={436}
+            className="h-3.5 w-auto object-contain"
+          />
         </span>
 
         <span className="text-xs font-bold text-white tracking-wide flex items-center gap-1.5">

@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">
           {/* Brand Info (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <BrandLogo size="lg" href="/" withTagline={true} />
+            <BrandLogo size="lg" href="/" withTagline={true} theme="dark" />
             <p className="text-xs sm:text-sm text-[#B6BBD9] leading-relaxed max-w-sm pt-2">
               {BRAND.shortDescription}
             </p>

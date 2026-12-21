@@ -1,6 +1,8 @@
 <div align="center">
 
-  <img src="public/assets/brand/logo-mark-dark.png" alt="EdgeLab Digital Solutions" width="120" height="120" style="border-radius: 24px; margin-bottom: 16px;" />
+  <img src="public/assets/brand/logo-mark-white.png" alt="EdgeLab Digital Solutions" width="108" height="108" style="border-radius: 24px; margin-bottom: 12px;" />
+  <br />
+  <img src="public/assets/brand/logo-wordmark-white.png" alt="edgeLab" width="260" style="border-radius: 12px; margin-bottom: 12px;" />
 
   # EDGELAB DIGITAL SOLUTIONS
   ### *Your Business, Finally Online.*
