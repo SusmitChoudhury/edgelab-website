@@ -20,11 +20,11 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* 01 — Homepage Hero Sky + Santa Flyby */}
-      <div className="relative overflow-x-clip">
-        <SantaSleighFlyby />
-        <Hero />
-      </div>
+      {/* 00 — Animated Santa & Reindeer Sleigh Crossing Across Homepage Every 5s */}
+      <SantaSleighFlyby />
+
+      {/* 01 — Hero Section: Build Your Digital Presence. Grow Your Business. */}
+      <Hero />
 
       {/* 02 — Services Overview: 10 Actual EdgeLab Service Disciplines */}
       <ServicesOverview />

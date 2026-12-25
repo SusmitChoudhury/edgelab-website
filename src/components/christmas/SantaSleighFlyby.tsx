@@ -170,6 +170,7 @@ const SantaSleighSVG: React.FC = () => (
  */
 export const SantaSleighFlyby: React.FC = () => {
   const [flyState, setFlyState] = useState<FlyState>('waiting');
+  const [passCount, setPassCount] = useState(0);
   const sleighRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const startFlightRef = useRef<(() => void) | null>(null);
@@ -179,6 +180,10 @@ export const SantaSleighFlyby: React.FC = () => {
     if (prefersReducedMotion) {
       queueMicrotask(() => setFlyState('done'));
       return;
+    }
+
+    if (sleighRef.current) {
+      sleighRef.current.style.transform = 'translate3d(-360px, 30px, 0)';
     }
 
     const canvas = canvasRef.current;
@@ -214,7 +219,7 @@ export const SantaSleighFlyby: React.FC = () => {
     const syncCanvas = () => {
       if (!canvas || !ctx) return;
       canvasW = canvas.clientWidth || window.innerWidth;
-      canvasH = canvas.clientHeight || 560;
+      canvasH = canvas.clientHeight || 210;
       const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5);
       canvas.width = Math.round(canvasW * dpr);
       canvas.height = Math.round(canvasH * dpr);
@@ -324,26 +329,29 @@ export const SantaSleighFlyby: React.FC = () => {
       syncCanvas();
       isFlying = true;
       particles = [];
+      setPassCount((c) => c + 1);
       setFlyState('flying');
 
       const vw = window.innerWidth;
       const mobile = vw < 640;
       const sleighW = mobile ? 200 : vw < 1024 ? 260 : 310;
-      // Calm, unhurried flight speed across the homepage sky
-      const durationMs = mobile ? 6800 : 8400;
-      const startX = -sleighW - 30;
-      const endX = vw + 60;
-      const baseY = mobile ? 86 : 112;
-      const arcAmp = mobile ? 22 : 34;
+      // Calm, steady glide speed across the homepage sky
+      const durationMs = mobile ? 6000 : 7500;
+      // Start right at the left edge so Rudolph enters smoothly within milliseconds
+      const startX = -sleighW + 10;
+      const endX = vw + 20;
+      const baseY = mobile ? 22 : 30;
+      const arcAmp = mobile ? 14 : 22;
       const t0 = performance.now();
 
+      el.style.transform = `translate3d(${startX.toFixed(1)}px, ${baseY.toFixed(1)}px, 0) rotate(0deg)`;
       runDustLoop();
 
       const step = (now: number) => {
         if (isUnmounted) return;
         const p = Math.min(1, (now - t0) / durationMs);
         // Gentle constant-leaning glide so Santa stays smooth and easy to follow across center sky
-        const softEase = p - 0.045 * Math.sin(p * Math.PI * 2);
+        const softEase = p - 0.04 * Math.sin(p * Math.PI * 2);
         const currX = startX + (endX - startX) * softEase;
         const wave = Math.sin(p * Math.PI * 2.2) * arcAmp;
         const currY = baseY + wave;
@@ -405,8 +413,9 @@ export const SantaSleighFlyby: React.FC = () => {
   return (
     <div
       data-santa-state={flyState}
+      data-santa-pass={passCount}
       aria-label="Santa and reindeer flying across homepage"
-      className="pointer-events-none absolute top-0 left-0 right-0 h-[500px] sm:h-[580px] z-[48] overflow-hidden"
+      className="pointer-events-none fixed top-[66px] sm:top-[74px] left-0 right-0 h-[170px] sm:h-[210px] z-[48] overflow-hidden"
     >
       {/* Magic Stardust & Mini Gift Drop Canvas */}
       <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 w-full h-full" />
@@ -414,10 +423,9 @@ export const SantaSleighFlyby: React.FC = () => {
       {/* Gliding Santa Claus + 3 Reindeer Sleigh */}
       <div
         ref={sleighRef}
-        className={`pointer-events-none absolute top-0 left-0 w-[200px] sm:w-[260px] lg:w-[310px] will-change-transform transition-opacity duration-300 ${
+        className={`pointer-events-none absolute top-0 left-0 w-[200px] sm:w-[260px] lg:w-[310px] will-change-transform transition-opacity duration-200 ${
           flyState === 'flying' ? 'opacity-100' : 'opacity-0'
         }`}
-        style={{ transform: 'translate3d(-360px, 112px, 0)' }}
       >
         <SantaSleighSVG />
       </div>
