@@ -366,7 +366,7 @@ input[type='range']::-moz-range-thumb {
 
 .christmas-deer-gallop {
   transform-origin: center center;
-  animation: christmasDeerGallop 0.42s ease-in-out infinite;
+  animation: christmasDeerGallop 0.56s ease-in-out infinite;
   will-change: transform;
 }
 

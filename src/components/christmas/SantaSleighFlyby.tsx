@@ -186,9 +186,27 @@ export const SantaSleighFlyby: React.FC = () => {
 
     let animRaf = 0;
     let dustRaf = 0;
+    let repeatTimer = 0;
+    let initialDelayTimer = 0;
     let particles: MagicDustParticle[] = [];
     let isFlying = false;
     let hasTriggeredInitial = false;
+    let isUnmounted = false;
+
+    const REPEAT_INTERVAL_MS = 5000;
+
+    const scheduleNextFlight = () => {
+      window.clearTimeout(repeatTimer);
+      if (isUnmounted) return;
+      repeatTimer = window.setTimeout(() => {
+        if (isUnmounted) return;
+        if (document.hidden) {
+          scheduleNextFlight();
+          return;
+        }
+        launchFlight();
+      }, REPEAT_INTERVAL_MS);
+    };
 
     let canvasW = 0;
     let canvasH = 0;
@@ -299,8 +317,9 @@ export const SantaSleighFlyby: React.FC = () => {
 
     const launchFlight = () => {
       const el = sleighRef.current;
-      if (!el) return;
+      if (!el || isUnmounted) return;
 
+      window.clearTimeout(repeatTimer);
       window.cancelAnimationFrame(animRaf);
       syncCanvas();
       isFlying = true;
@@ -310,23 +329,25 @@ export const SantaSleighFlyby: React.FC = () => {
       const vw = window.innerWidth;
       const mobile = vw < 640;
       const sleighW = mobile ? 200 : vw < 1024 ? 260 : 310;
-      const durationMs = mobile ? 3800 : 4600;
+      // Calm, unhurried flight speed across the homepage sky
+      const durationMs = mobile ? 6800 : 8400;
       const startX = -sleighW - 30;
       const endX = vw + 60;
       const baseY = mobile ? 86 : 112;
-      const arcAmp = mobile ? 24 : 38;
+      const arcAmp = mobile ? 22 : 34;
       const t0 = performance.now();
 
       runDustLoop();
 
       const step = (now: number) => {
+        if (isUnmounted) return;
         const p = Math.min(1, (now - t0) / durationMs);
-        // Smooth ease-in-out glide across homepage sky
-        const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        const currX = startX + (endX - startX) * ease;
+        // Gentle constant-leaning glide so Santa stays smooth and easy to follow across center sky
+        const softEase = p - 0.045 * Math.sin(p * Math.PI * 2);
+        const currX = startX + (endX - startX) * softEase;
         const wave = Math.sin(p * Math.PI * 2.2) * arcAmp;
         const currY = baseY + wave;
-        const slopeDeg = Math.cos(p * Math.PI * 2.2) * 5.2;
+        const slopeDeg = Math.cos(p * Math.PI * 2.2) * 4.5;
 
         el.style.transform = `translate3d(${currX.toFixed(1)}px, ${currY.toFixed(1)}px, 0) rotate(${slopeDeg.toFixed(2)}deg)`;
         spawnDust(currX, currY, sleighW);
@@ -336,6 +357,7 @@ export const SantaSleighFlyby: React.FC = () => {
         } else {
           isFlying = false;
           setFlyState('done');
+          scheduleNextFlight();
         }
       };
 
@@ -345,9 +367,9 @@ export const SantaSleighFlyby: React.FC = () => {
     startFlightRef.current = launchFlight;
 
     const triggerOnceAfterIntro = () => {
-      if (hasTriggeredInitial) return;
+      if (hasTriggeredInitial || isUnmounted) return;
       hasTriggeredInitial = true;
-      window.setTimeout(() => {
+      initialDelayTimer = window.setTimeout(() => {
         launchFlight();
       }, 240);
     };
@@ -367,7 +389,10 @@ export const SantaSleighFlyby: React.FC = () => {
     window.addEventListener('resize', syncCanvas);
 
     return () => {
+      isUnmounted = true;
       window.clearTimeout(fallbackTimer);
+      window.clearTimeout(initialDelayTimer);
+      window.clearTimeout(repeatTimer);
       window.cancelAnimationFrame(animRaf);
       window.cancelAnimationFrame(dustRaf);
       window.removeEventListener('edgelab:intro-complete', triggerOnceAfterIntro);
