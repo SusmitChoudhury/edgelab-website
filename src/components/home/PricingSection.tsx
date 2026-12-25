@@ -5,6 +5,7 @@ import { getWhatsAppUrl } from '@/config/site';
 import { useCurrency } from '@/context/CurrencyContext';
 import { PricingTierData } from '@/config/currency';
 import { Check, ArrowRight, ShieldCheck } from 'lucide-react';
+import { SnowDriftCard } from '@/components/christmas/SnowDriftCard';
 
 export const PricingSection: React.FC = () => {
   const { pricingTiers } = useCurrency();
@@ -26,85 +27,93 @@ export const PricingSection: React.FC = () => {
         </div>
 
         {/* 4-Tier Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-12">
-          {pricingTiers.map((tier: PricingTierData, idx: number) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-12 pt-3">
+          {pricingTiers.map((tier: PricingTierData) => {
             return (
-              <div
-                key={tier.name}
-                className={`p-6 sm:p-8 rounded-3xl flex flex-col justify-between transition-all duration-300 ${
-                  tier.highlighted
-                    ? 'bg-[#0F382A] text-white border-2 border-[#1E6B4E] shadow-[0_16px_40px_rgba(15,56,42,0.18)] relative'
-                    : 'bg-white text-[#121A16] border border-[#DEEDE3] shadow-sm'
-                }`}
-              >
-                {tier.highlighted && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#4ADE80] text-[#071F16] text-[10px] font-mono font-bold uppercase tracking-wider">
-                    {tier.badge}
-                  </div>
-                )}
+              <SnowDriftCard key={tier.name} highlighted={tier.highlighted}>
+                <div
+                  className={`p-6 sm:p-8 pt-8 rounded-3xl h-full flex flex-col justify-between transition-all duration-300 relative ${
+                    tier.highlighted
+                      ? 'bg-[#0F382A] text-white border-2 border-[#F7D560] shadow-[0_16px_40px_rgba(15,56,42,0.18)]'
+                      : 'bg-white text-[#121A16] border border-[#DEEDE3] shadow-sm'
+                  }`}
+                >
+                  {tier.badge && (
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#C8282E] text-white text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap z-30">
+                      {tier.badge}
+                    </div>
+                  )}
 
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span
-                      className={`text-xs font-mono uppercase tracking-widest font-bold ${
-                        tier.highlighted ? 'text-[#A7E8C7]' : 'text-[#18553D]'
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <span
+                        className={`text-xs font-mono uppercase tracking-widest font-bold ${
+                          tier.highlighted ? 'text-[#F7D560]' : 'text-[#18553D]'
+                        }`}
+                      >
+                        {tier.name}
+                      </span>
+                      <span
+                        className={`text-[11px] font-mono ${
+                          tier.highlighted ? 'text-[#8BB7A2]' : 'text-[#7D9487]'
+                        }`}
+                      >
+                        {tier.period}
+                      </span>
+                    </div>
+
+                    <div className="mb-4">
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        {tier.referencePrice && (
+                          <span className="text-base font-mono line-through opacity-55">
+                            {tier.referencePrice}
+                          </span>
+                        )}
+                        <span className="text-3xl sm:text-4xl font-serif font-bold tracking-tight">
+                          {tier.price}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p
+                      className={`text-xs leading-relaxed mb-6 ${
+                        tier.highlighted ? 'text-[#B1D5C4]' : 'text-[#566B60]'
                       }`}
                     >
-                      {tier.name}
-                    </span>
-                    <span
-                      className={`text-[11px] font-mono ${
-                        tier.highlighted ? 'text-[#8BB7A2]' : 'text-[#7D9487]'
-                      }`}
-                    >
-                      {tier.period}
-                    </span>
-                  </div>
+                      {tier.description}
+                    </p>
 
-                  <div className="mb-4">
-                    <div className="text-3xl sm:text-4xl font-serif font-bold tracking-tight">
-                      {tier.price}
+                    <div className="space-y-3 pt-4 border-t border-[#DFEDE4]/30 mb-8">
+                      {tier.features.map((f: string, fIdx: number) => (
+                        <div key={fIdx} className="flex items-start gap-2.5 text-xs">
+                          <Check
+                            className={`w-4 h-4 shrink-0 mt-0.5 ${
+                              tier.highlighted ? 'text-[#4ADE80]' : 'text-[#18553D]'
+                            }`}
+                          />
+                          <span className={tier.highlighted ? 'text-[#E1EFE7]' : 'text-[#2A3E33]'}>
+                            {f}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
-                  <p
-                    className={`text-xs leading-relaxed mb-6 ${
-                      tier.highlighted ? 'text-[#B1D5C4]' : 'text-[#566B60]'
-                    }`}
-                  >
-                    {tier.description}
-                  </p>
-
-                  <div className="space-y-3 pt-4 border-t border-[#DFEDE4]/30 mb-8">
-                    {tier.features.map((f: string, fIdx: number) => (
-                      <div key={fIdx} className="flex items-start gap-2.5 text-xs">
-                        <Check
-                          className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            tier.highlighted ? 'text-[#4ADE80]' : 'text-[#18553D]'
-                          }`}
-                        />
-                        <span className={tier.highlighted ? 'text-[#E1EFE7]' : 'text-[#2A3E33]'}>
-                          {f}
-                        </span>
-                      </div>
-                    ))}
+                  <div>
+                    <a
+                      href="#enquiry"
+                      className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold transition-all ${
+                        tier.highlighted
+                          ? 'bg-[#C8282E] hover:bg-[#b02026] text-white shadow-md'
+                          : 'bg-[#F2F7F4] hover:bg-[#E3EFE8] text-[#14573D] border border-[#CFE1D6]'
+                      }`}
+                    >
+                      <span>{tier.cta}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
-
-                <div>
-                  <a
-                    href="#enquiry"
-                    className={`w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-bold transition-all ${
-                      tier.highlighted
-                        ? 'bg-[#4ADE80] hover:bg-[#22C55E] text-[#071F16] shadow-md'
-                        : 'bg-[#F2F7F4] hover:bg-[#E3EFE8] text-[#14573D] border border-[#CFE1D6]'
-                    }`}
-                  >
-                    <span>{tier.cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
+              </SnowDriftCard>
             );
           })}
         </div>

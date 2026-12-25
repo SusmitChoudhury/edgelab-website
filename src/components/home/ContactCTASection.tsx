@@ -7,15 +7,15 @@ import { CONTACT, getWhatsAppUrl } from '@/config/site';
 
 export const ContactCTASection: React.FC = () => {
   return (
-    <section className="py-24 sm:py-32 bg-[#0D0F14] text-white relative overflow-hidden">
-      {/* Multi-tone Ambient Glow (Harvest Gold + Mist + Forest) */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-[#AD8820]/10 rounded-full blur-[170px] pointer-events-none" 
-        aria-hidden="true" 
+    <section className="py-24 sm:py-32 bg-[#09150F] text-white relative overflow-hidden">
+      {/* Christmas Alpine Pine, Crimson & Champagne Glow */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-[#3BB371]/12 rounded-full blur-[170px] pointer-events-none"
+        aria-hidden="true"
       />
-      <div 
-        className="absolute bottom-5 left-1/4 w-[500px] h-[300px] bg-[#B6BBD9]/10 rounded-full blur-[140px] pointer-events-none" 
-        aria-hidden="true" 
+      <div
+        className="absolute bottom-5 left-1/4 w-[500px] h-[300px] bg-[#C8282E]/10 rounded-full blur-[140px] pointer-events-none"
+        aria-hidden="true"
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">

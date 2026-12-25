@@ -8,6 +8,7 @@ import { ChatbotAssistant } from '@/components/layout/ChatbotAssistant';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
 import { CurrencyProvider } from '@/context/CurrencyContext';
 import { BrandIntroOverlay } from '@/components/layout/BrandIntroOverlay';
+import { ChristmasSnowCanvas } from '@/components/christmas/ChristmasSnowCanvas';
 
 const sansFont = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -35,11 +36,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'EdgeLab — Your Business, Finally Online | Premium Digital Solutions',
+    default: 'EdgeLab — Christmas Sale: 40% OFF All Plans · 50% OFF 26 Dec',
     template: '%s | EdgeLab',
   },
   description:
-    'EdgeLab builds bespoke websites, digital ordering systems, commercial photography, short-form reels, and manages ongoing digital presence for ambitious businesses.',
+    'EdgeLab Christmas Edition: Flat 40% OFF every website & growth package plus 26 December 50% OFF celebration for all types of websites.',
   keywords: [
     'website development',
     'website design',
@@ -142,7 +143,7 @@ export default function RootLayout({
         url: SITE_URL,
         telephone: CONTACT.phoneDisplay,
         email: CONTACT.email,
-        priceRange: '$399 - $2,499 / ₹4,999 - ₹37,999',
+        priceRange: '$239.40 - $1,499.40 / ₹2,999.40 - ₹22,799.40 (40% Off Christmas Sale)',
         address: {
           '@type': 'PostalAddress',
           addressCountry: 'IN',
@@ -163,6 +164,7 @@ export default function RootLayout({
       <body className="font-sans antialiased text-[#0C120E] bg-white selection:bg-[#1A281E] selection:text-white">
         <CurrencyProvider>
           <BrandIntroOverlay />
+          <ChristmasSnowCanvas />
           <SmoothScroll>
             <Navbar />
             <main id="main-content" tabIndex={-1}>

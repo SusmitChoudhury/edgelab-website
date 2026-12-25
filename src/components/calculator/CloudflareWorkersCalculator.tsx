@@ -545,36 +545,39 @@ Hi EdgeLab, I ran my backend estimates on your calculator and want to discuss ho
                   </button>
                 </div>
 
-                {/* Conditional Display of the 18% EdgeLab Promotion */}
+                {/* Conditional Display of Christmas 40% OFF & 18% EdgeLab Promotion */}
                 {hostingSelection === 'free' ? (
-                  <div className="p-4 rounded-2xl bg-[#F2F5ED] border border-[#C2D5C8] text-xs text-[#212413]">
+                  <div className="p-4 rounded-2xl bg-[#F2F5ED] border border-[#3BB371]/40 text-xs text-[#212413]">
                     <div className="flex items-center gap-2 mb-2">
+                      <span className="px-2 py-0.5 rounded-full bg-[#C8282E] text-white font-mono font-bold text-[10px]">
+                        CHRISTMAS 40% OFF ACTIVE
+                      </span>
                       <span className="px-2 py-0.5 rounded-full bg-[#AD8820] text-white font-mono font-bold text-[10px]">
-                        EDGELAB 18% PROMOTION
+                        VS 18% CF PROMO
                       </span>
                     </div>
-                    <p className="font-semibold text-sm text-[#444F24] mb-1">
-                      Choose eligible Cloudflare Workers Free hosting and receive 18% off the qualifying EdgeLab service fee on purchases above {cloudflarePromo.qualifyingThresholdFormatted}.
+                    <p className="font-semibold text-sm text-[#14573D] mb-1">
+                      Our flat 40% Christmas Sale applies to Business Plus and beats the standard 18% Cloudflare Workers Free promo on purchases above {cloudflarePromo.qualifyingThresholdFormatted}.
                     </p>
                     <p className="text-xs text-[#565F45] mb-3">
-                      Applied to our <strong>Business Plus</strong> package ({cloudflarePromo.baseFormatted} base fee):
+                      Applied to our <strong>Business Plus</strong> package ({cloudflarePromo.baseFormatted} regular fee):
                     </p>
                     <div className="bg-white p-3 rounded-xl border border-[#D8E4DC] font-mono text-xs space-y-1 mb-3">
                       <div className="flex justify-between">
-                        <span className="text-[#565F45]">Base Package Fee:</span>
-                        <span>{cloudflarePromo.baseFormatted}</span>
+                        <span className="text-[#565F45]">Regular Package Fee:</span>
+                        <span className="line-through opacity-60">{cloudflarePromo.baseFormatted}</span>
                       </div>
-                      <div className="flex justify-between text-[#AD8820] font-bold">
-                        <span>18% Promotional Discount:</span>
-                        <span>- {cloudflarePromo.discountAmountFormatted}</span>
-                      </div>
-                      <div className="flex justify-between pt-1 border-t border-[#E4E8DE] text-[#444F24] font-bold text-sm">
-                        <span>Final Qualifying Fee:</span>
+                      <div className="flex justify-between text-[#565F45]">
+                        <span>Standard 18% CF Workers Offer:</span>
                         <span>{cloudflarePromo.discountedPriceFormatted}</span>
+                      </div>
+                      <div className="flex justify-between pt-1 border-t border-[#E4E8DE] text-[#C8282E] font-bold text-sm">
+                        <span>Christmas 40% OFF Fee:</span>
+                        <span>{cloudflarePromo.christmasPriceFormatted}</span>
                       </div>
                     </div>
                     <p className="text-[11px] text-[#7A846B] leading-relaxed">
-                      *Note: The first 3 months of running cost remain included. Standard running cost of {monthlyRunningCost}/month begins after 3 months. This discount is an EdgeLab agency promotion, not a discount provided by Cloudflare. Free hosting has limits, and external provider costs (such as databases or third-party APIs) may still apply.
+                      *Note: First 3 months of running cost remain included. After 3 months, Christmas 40%-discounted running cost is {monthlyRunningCost}/month. Free hosting has limits, and external provider costs (such as databases or third-party APIs) may still apply.
                     </p>
                   </div>
                 ) : hostingSelection === 'paid' ? (

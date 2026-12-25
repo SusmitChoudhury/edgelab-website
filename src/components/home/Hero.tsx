@@ -3,77 +3,85 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, MessageSquare, CheckCircle2, Zap, Calculator } from 'lucide-react';
+import { ArrowRight, MessageSquare, CheckCircle2, Snowflake, Calculator, Sparkles } from 'lucide-react';
 import { getWhatsAppUrl, CONTACT } from '@/config/site';
 import { useCurrency } from '@/context/CurrencyContext';
+import { ChristmasHeroBanner } from '@/components/christmas/ChristmasHeroBanner';
 
 export const Hero: React.FC = () => {
-  const { cloudflarePromo } = useCurrency();
+  const { cloudflarePromo, pricingTiers } = useCurrency();
+  const businessPlus = pricingTiers.find((t) => t.id === 'business-plus');
+  const starter = pricingTiers.find((t) => t.id === 'starter');
 
   return (
-    <section className="edgelab-hero-stage relative pt-24 pb-16 md:pt-36 md:pb-28 bg-[#0D0F14] text-white overflow-hidden">
-      {/* ── Multi-Color Ambient Lighting (Mist + Harvest + Cloudflare Orange + Forest) ── */}
-      <div 
-        className="absolute top-12 left-10 w-[500px] h-[400px] bg-[#B6BBD9]/10 rounded-full blur-[140px] pointer-events-none" 
-        aria-hidden="true" 
+    <section className="edgelab-hero-stage relative pt-24 pb-16 md:pt-28 md:pb-24 bg-[#0B1210] text-white overflow-hidden">
+      {/* ── Christmas Festive Ambient Lighting (Alpine Emerald + Crimson + Gold) ── */}
+      <div
+        className="absolute top-12 left-10 w-[520px] h-[420px] bg-[#3BB371]/12 rounded-full blur-[150px] pointer-events-none"
+        aria-hidden="true"
       />
-      <div 
-        className="absolute top-1/3 right-1/4 w-[550px] h-[450px] bg-[#AD8820]/12 rounded-full blur-[160px] pointer-events-none" 
-        aria-hidden="true" 
+      <div
+        className="absolute top-1/3 right-1/4 w-[550px] h-[450px] bg-[#C8282E]/12 rounded-full blur-[160px] pointer-events-none"
+        aria-hidden="true"
       />
-      <div 
-        className="absolute bottom-10 left-1/3 w-[600px] h-[350px] bg-[#F6821F]/10 rounded-full blur-[150px] pointer-events-none" 
-        aria-hidden="true" 
+      <div
+        className="absolute bottom-10 left-1/3 w-[600px] h-[350px] bg-[#F7D560]/10 rounded-full blur-[150px] pointer-events-none"
+        aria-hidden="true"
       />
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#444F24]/15 rounded-full blur-[180px] pointer-events-none" 
-        aria-hidden="true" 
-      />
+
+      {/* ── Interactive Christmas Tree + Snowfall Banner Above Hero ── */}
+      <div className="mb-8 sm:mb-12">
+        <ChristmasHeroBanner ctaHref="/#pricing" />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          
-          {/* ── Left Column: Headline, Copy, Cloudflare Campaign & CTAs (6 cols) ── */}
-          <div className="lg:col-span-6 space-y-5 sm:space-y-7">
-            
-            {/* Top Brand Pill using Mist & Harvest */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A1D24] border border-[#B6BBD9]/30 text-[11px] sm:text-xs font-mono text-[#B6BBD9] shadow-xs max-w-full truncate">
-              <span className="w-2 h-2 rounded-full bg-[#AD8820] animate-pulse shrink-0" />
-              <span className="truncate">DIGITAL AGENCY &bull; WEB &bull; MEDIA &bull; MARKETING</span>
+          {/* ── Left Column: Headline, Copy, Christmas Offer Card & CTAs (6 cols) ── */}
+          <div className="lg:col-span-6 space-y-5 sm:space-y-6">
+            {/* Top Festive Holiday Pill */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#13251B] border border-[#3BB371]/40 text-[11px] sm:text-xs font-mono text-[#D6E6DC] shadow-xs max-w-full truncate">
+              <Snowflake className="w-3.5 h-3.5 text-[#F7D560] shrink-0" />
+              <span className="truncate">
+                CHRISTMAS EDITION &bull; 40% OFF ALL PLANS &bull; 50% ON 26 DEC
+              </span>
             </div>
 
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-serif text-white tracking-tight leading-[1.12] sm:leading-[1.08]">
               Build Your Digital Presence.{' '}
-              <span className="italic font-light text-[#B6BBD9]">
-                Grow Your Business.
+              <span className="italic font-light text-[#8CF0B9]">
+                Unwrap 40% Savings.
               </span>
             </h1>
 
             {/* Supporting Text */}
-            <p className="text-sm sm:text-lg text-[#B6BBD9]/90 leading-relaxed font-light">
-              Websites, content creation and performance marketing designed to help your business get noticed and turn attention into real customer enquiries.
+            <p className="text-sm sm:text-lg text-[#D6E6DC]/90 leading-relaxed font-light">
+              Websites, studio photography, reels, and growth systems — now <strong className="text-[#F7D560]">40% OFF every package &amp; running cost</strong> (Starter from{' '}
+              <span className="line-through text-white/45 font-mono">{starter?.regularPrice}</span>{' '}
+              <span className="text-[#8CF0B9] font-mono font-bold">{starter?.price}</span>).
             </p>
 
-            {/* ── Official Cloudflare Offer Campaign Banner (Special Hero Feature) ── */}
-            <div className="relative p-4 sm:p-5 rounded-2xl bg-[#14171F]/95 border border-[#F6821F]/40 hover:border-[#F6821F] transition-all shadow-[0_4px_30px_rgba(246,130,31,0.12)] group">
+            {/* ── Festive 40% Christmas + Cloudflare Architecture Banner ── */}
+            <div className="relative p-4 sm:p-5 rounded-2xl bg-[#112018]/95 border border-[#C8282E]/55 hover:border-[#F7D560]/70 transition-all shadow-[0_6px_30px_rgba(200,40,46,0.16)] group">
               <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 mb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F6821F] text-white text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase">
-                    <Zap className="w-3 h-3 fill-current" />
-                    CLOUDFLARE OFFER
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8282E] text-white text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase">
+                    <Sparkles className="w-3 h-3 text-[#F7D560]" />
+                    CHRISTMAS 40% OFF
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-mono text-[#AD8820] font-semibold">
-                    18% OFF PROMO
+                  <span className="text-[10px] sm:text-[11px] font-mono text-[#F7D560] font-semibold">
+                    26 DEC: 50% ALL WEBSITES
                   </span>
                 </div>
-                <div className="text-[11px] sm:text-xs font-mono text-[#B6BBD9]">
+                <div className="text-[11px] sm:text-xs font-mono text-[#8CF0B9]">
                   100k Req/Day Free Tier
                 </div>
               </div>
 
               <p className="text-xs sm:text-sm text-gray-200 leading-snug mb-3">
-                Host your website backend on Cloudflare Workers Free Tier and get <span className="text-[#AD8820] font-bold">18% OFF</span> our Business Plus Package (<span className="line-through text-gray-400">{cloudflarePromo.baseFormatted}</span> <span className="text-white font-bold">{cloudflarePromo.discountedPriceFormatted}</span>).
+                Business Plus is now <span className="line-through text-gray-400 font-mono">{businessPlus?.regularPrice}</span>{' '}
+                <strong className="text-white font-mono">{businessPlus?.price}</strong> (40% OFF — beating our standard 18% Cloudflare offer of{' '}
+                <span className="text-[#F7D560] font-mono">{cloudflarePromo.discountedPriceFormatted}</span>) with 3 months running cost free.
               </p>
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -85,50 +93,54 @@ export const Hero: React.FC = () => {
                   <span>Launch Cloudflare Calculator</span>
                   <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <span className="text-gray-600 hidden sm:inline">&bull;</span>
-                <span className="text-[10px] sm:text-[11px] font-mono text-[#90844A] block sm:inline">Zero server fee eligibility</span>
+                <span className="text-gray-500 hidden sm:inline">&bull;</span>
+                <Link
+                  href="/#pricing"
+                  className="text-[10px] sm:text-[11px] font-mono text-[#8CF0B9] hover:underline block sm:inline"
+                >
+                  Brush snow off pricing cards below ↓
+                </Link>
               </div>
             </div>
 
-            {/* Conversion CTAs — Full-width on mobile for thumb accessibility */}
+            {/* Conversion CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <Link
-                href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#444F24] hover:bg-[#53612c] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#B6BBD9] group border border-[#52602c]"
+                href="/pricing"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#C8282E] hover:bg-[#b02026] text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#F7D560] group border border-[#F7D560]/40"
               >
-                <span>Discuss Your Project</span>
-                <ArrowRight className="w-4 h-4 text-[#B6BBD9] transition-transform group-hover:translate-x-1" />
+                <span>Explore 40% Off Plans</span>
+                <ArrowRight className="w-4 h-4 text-[#F7D560] transition-transform group-hover:translate-x-1" />
               </Link>
 
               <Link
                 href="/work"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-[#1A1D24] hover:bg-[#232731] border border-[#B6BBD9]/30 text-[#B6BBD9] hover:text-white text-xs sm:text-sm font-medium transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-[#13251B] hover:bg-[#193325] border border-[#3BB371]/35 text-[#D6E6DC] hover:text-white text-xs sm:text-sm font-medium transition-all"
               >
                 <span>Explore Our Work</span>
               </Link>
             </div>
 
-            {/* Value Indicators using Harvest Gold & Mist */}
-            <div className="pt-3 sm:pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-xs font-mono text-[#B6BBD9]">
+            {/* Value Indicators */}
+            <div className="pt-3 sm:pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-xs font-mono text-[#D6E6DC]">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#AD8820] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#3BB371] shrink-0" />
                 <span>Bespoke Engineering</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#AD8820] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#F7D560] shrink-0" />
                 <span>Studio Photography</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#AD8820] shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#E13B3F] shrink-0" />
                 <span>Performance Marketing</span>
               </div>
             </div>
-
           </div>
 
-          {/* ── Right Column: Enlarged Hero Visual Asset (6 cols) ── */}
+          {/* ── Right Column: Hero Visual Asset (6 cols) ── */}
           <div className="lg:col-span-6 relative">
-            <div className="relative rounded-[1.75rem] sm:rounded-[2.5rem] overflow-hidden border border-[#B6BBD9]/30 hover:border-[#3BB371]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-[#16181F] aspect-[4/3] sm:aspect-[16/11] lg:aspect-[1/1] w-full min-h-[300px] sm:min-h-[460px] lg:min-h-[560px]">
+            <div className="relative rounded-[1.75rem] sm:rounded-[2.5rem] overflow-hidden border border-[#3BB371]/35 hover:border-[#F7D560]/60 transition-all duration-500 shadow-[0_20px_50px_rgba(0,0,0,0.55)] bg-[#101D16] aspect-[4/3] sm:aspect-[16/11] lg:aspect-[1/1] w-full min-h-[300px] sm:min-h-[460px] lg:min-h-[560px]">
               <Image
                 src="/assets/showcase/hero-studio-v2.jpg"
                 alt="EdgeLab Studio — Bespoke Web Engineering, Visual Production & Performance Marketing"
@@ -139,11 +151,11 @@ export const Hero: React.FC = () => {
               />
 
               {/* Multi-tone Ambient Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F14]/90 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1210]/90 via-transparent to-transparent pointer-events-none" />
 
-              {/* Floating Top Badge with Mist & Harvest accents */}
+              {/* Floating Top Badge */}
               <div className="absolute top-5 left-5 right-5 flex items-center justify-between pointer-events-none">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0D0F14]/85 backdrop-blur-md border border-[#B6BBD9]/30 text-[11px] font-mono text-[#B6BBD9] shadow-md">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B1210]/85 backdrop-blur-md border border-[#3BB371]/40 text-[11px] font-mono text-[#D6E6DC] shadow-md">
                   <Image
                     src="/assets/brand/logo-mark.png"
                     alt="EdgeLab mark"
@@ -151,18 +163,18 @@ export const Hero: React.FC = () => {
                     height={436}
                     className="h-3.5 w-auto object-contain shrink-0"
                   />
-                  <span>EDGELAB STUDIO & ENGINEERING</span>
+                  <span>EDGELAB STUDIO &bull; CHRISTMAS</span>
                 </div>
-                <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F6821F]/90 backdrop-blur-md text-[10px] font-mono font-bold text-white uppercase shadow-md">
-                  <span>CF ARCHITECTURE</span>
+                <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#C8282E]/95 backdrop-blur-md text-[10px] font-mono font-bold text-white uppercase shadow-md border border-[#F7D560]/40">
+                  <span>40% OFF ALL PLANS</span>
                 </div>
               </div>
 
               {/* Verified Direct Contact Floating Strip */}
-              <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-[#0D0F14]/90 backdrop-blur-md border border-[#B6BBD9]/20 flex items-center justify-between gap-4">
+              <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-[#0B1210]/90 backdrop-blur-md border border-[#3BB371]/30 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#AD8820]">
-                    DIRECT AGENCY LINE
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#F7D560]">
+                    CHRISTMAS CONCIERGE LINE
                   </div>
                   <div className="text-xs sm:text-sm font-mono font-bold text-white">
                     {CONTACT.phoneDisplay}
@@ -170,19 +182,18 @@ export const Hero: React.FC = () => {
                 </div>
 
                 <a
-                  href={getWhatsAppUrl("Hi EdgeLab, I'd like to discuss building our digital presence and the Cloudflare Workers offer.")}
+                  href={getWhatsAppUrl("Hi EdgeLab, I'd like to claim the 40% Christmas Sale (or 26 Dec 50% offer) for our website.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#444F24] hover:bg-[#53612c] text-white text-xs font-semibold transition-all shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1C4D33] hover:bg-[#256241] border border-[#3BB371]/40 text-white text-xs font-semibold transition-all shadow-xs"
                   aria-label="Direct WhatsApp Enquiry"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#AD8820]" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#F7D560]" />
                   <span>WhatsApp</span>
                 </a>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>

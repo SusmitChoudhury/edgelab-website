@@ -1,22 +1,14 @@
 'use client';
 
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useRef,
-  useCallback,
-  useMemo,
-} from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import {
   Currency,
   DEFAULT_CURRENCY,
   SUPPORTED_CURRENCIES,
-  formatCurrency,
   getPricingTiers,
   getCloudflarePromo,
-  MONTHLY_RUNNING_COSTS,
+  getChristmasMonthlyRunningCost,
+  CHRISTMAS_SALE,
   PricingTierData,
 } from '@/config/currency';
 
@@ -24,10 +16,12 @@ interface CurrencyContextType {
   currency: Currency;
   setCurrency: (c: Currency) => void;
   toggleCurrency: () => void;
-  formatPrice: (amount: number) => string;
   pricingTiers: PricingTierData[];
   cloudflarePromo: ReturnType<typeof getCloudflarePromo>;
   monthlyRunningCost: string;
+  regularMonthlyRunningCost: string;
+  christmasSale: typeof CHRISTMAS_SALE;
+  christmasRunningCost: ReturnType<typeof getChristmasMonthlyRunningCost>;
   isPulsing: boolean;
   hasInteracted: boolean;
   onSwitcherInteract: () => void;
@@ -107,20 +101,13 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setCurrency(currency === 'USD' ? 'INR' : 'USD');
   }, [currency, setCurrency]);
 
-  /**
-   * Attention animation trigger:
-   * Called when visitor reaches the pricing/payment section in the viewport.
-   * Waits ~2.5 seconds, then pulses the switcher exactly twice unless user already interacted.
-   */
   const notifyPricingSectionVisible = useCallback(() => {
-    if (hasTriggeredRef.current || hasInteracted || pulseTimerRef.current) {
-      return;
-    }
+    if (hasTriggeredRef.current || hasInteracted) return;
 
     try {
       if (
-        sessionStorage.getItem(ANIMATION_SESSION_KEY) === 'true' ||
-        sessionStorage.getItem(INTERACTION_SESSION_KEY) === 'true'
+        sessionStorage.getItem(INTERACTION_SESSION_KEY) === 'true' ||
+        sessionStorage.getItem(ANIMATION_SESSION_KEY) === 'true'
       ) {
         hasTriggeredRef.current = true;
         return;
@@ -128,48 +115,61 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     } catch {}
 
     hasTriggeredRef.current = true;
+    setIsPulsing(true);
+
     try {
       sessionStorage.setItem(ANIMATION_SESSION_KEY, 'true');
     } catch {}
 
-    // Wait approximately 2.5 seconds (2500ms) after reaching section
-    pulseTimerRef.current = setTimeout(() => {
-      const prefersReducedMotion =
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (!hasInteracted && !prefersReducedMotion) {
-        setIsPulsing(true);
-
-        // Pulse exactly TWO cycles (700ms * 2 = 1400ms)
-        stopPulseTimerRef.current = setTimeout(() => {
-          setIsPulsing(false);
-        }, 1450);
-      }
-    }, 2500);
+    stopPulseTimerRef.current = setTimeout(() => {
+      setIsPulsing(false);
+    }, 1500);
   }, [hasInteracted]);
 
-  // Clean up all timers on unmount
+  // Trigger initial subtle pulse 2s after load if user hasn't interacted
   useEffect(() => {
+    const startTimer = setTimeout(() => {
+      if (!hasTriggeredRef.current && !hasInteracted) {
+        try {
+          if (
+            sessionStorage.getItem(INTERACTION_SESSION_KEY) === 'true' ||
+            sessionStorage.getItem(ANIMATION_SESSION_KEY) === 'true'
+          ) {
+            return;
+          }
+        } catch {}
+
+        hasTriggeredRef.current = true;
+        setIsPulsing(true);
+
+        try {
+          sessionStorage.setItem(ANIMATION_SESSION_KEY, 'true');
+        } catch {}
+
+        stopPulseTimerRef.current = setTimeout(() => {
+          setIsPulsing(false);
+        }, 1500);
+      }
+    }, 2000);
+
+    pulseTimerRef.current = startTimer;
+
     return () => {
       if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current);
       if (stopPulseTimerRef.current) clearTimeout(stopPulseTimerRef.current);
     };
-  }, []);
-
-  const formatPrice = useCallback(
-    (amount: number) => {
-      return formatCurrency(amount, currency);
-    },
-    [currency]
-  );
+  }, [hasInteracted]);
 
   const pricingTiers = useMemo(() => getPricingTiers(currency), [currency]);
   const cloudflarePromo = useMemo(() => getCloudflarePromo(currency), [currency]);
-  const monthlyRunningCost = useMemo(
-    () => formatCurrency(MONTHLY_RUNNING_COSTS[currency], currency),
+  const christmasRunningCost = useMemo(
+    () => getChristmasMonthlyRunningCost(currency),
     [currency]
   );
+  const monthlyRunningCost = CHRISTMAS_SALE.isActive
+    ? christmasRunningCost.saleFormatted
+    : christmasRunningCost.regularFormatted;
+  const regularMonthlyRunningCost = christmasRunningCost.regularFormatted;
 
   return (
     <CurrencyContext.Provider
@@ -177,10 +177,12 @@ export const CurrencyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         currency,
         setCurrency,
         toggleCurrency,
-        formatPrice,
         pricingTiers,
         cloudflarePromo,
         monthlyRunningCost,
+        regularMonthlyRunningCost,
+        christmasSale: CHRISTMAS_SALE,
+        christmasRunningCost,
         isPulsing,
         hasInteracted,
         onSwitcherInteract,

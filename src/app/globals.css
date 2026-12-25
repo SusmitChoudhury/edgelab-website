@@ -253,10 +253,57 @@ input[type='range']::-moz-range-thumb {
     animation: none !important;
     border-color: #AD8820 !important;
   }
-  .intro-exit-sheen {
+  .intro-exit-sheen,
+  .christmas-twinkle,
+  .christmas-twinkle-delayed,
+  .christmas-tree-sway,
+  .christmas-tree-sway-alt {
     animation: none !important;
+  }
+  .intro-exit-sheen {
     opacity: 0 !important;
   }
+}
+
+/* ── Christmas Tree Ornament Twinkle & Gentle Tree Sway (GPU-only) ── */
+@keyframes christmasTwinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes christmasTreeSway {
+  0%, 100% {
+    transform: rotate(-1.2deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(1.2deg) translate3d(0, -2px, 0);
+  }
+}
+
+.christmas-twinkle {
+  animation: christmasTwinkle 2.1s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.christmas-twinkle-delayed {
+  animation: christmasTwinkle 2.4s ease-in-out 0.9s infinite;
+  will-change: opacity;
+}
+
+.christmas-tree-sway {
+  transform-origin: bottom center;
+  animation: christmasTreeSway 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.christmas-tree-sway-alt {
+  transform-origin: bottom center;
+  animation: christmasTreeSway 5.2s ease-in-out 0.8s infinite;
+  will-change: transform;
 }
 
 /* ── Full-Screen Brand Intro Architectural Handoff (GPU-only) ── */

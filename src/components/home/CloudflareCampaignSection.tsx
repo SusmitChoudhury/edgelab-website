@@ -89,11 +89,11 @@ export const CloudflareCampaignSection: React.FC = () => {
 
                 <div className="p-3.5 rounded-2xl bg-[#181B24] border border-white/10 text-xs space-y-1.5">
                   <div className="flex items-center gap-2 text-white font-semibold">
-                    <ShieldCheck className="w-4 h-4 text-[#AD8820] shrink-0" />
-                    <span>Special EdgeLab Promotion</span>
+                    <ShieldCheck className="w-4 h-4 text-[#F7D560] shrink-0" />
+                    <span>Christmas 40% OFF + 18% Cloudflare Note</span>
                   </div>
                   <p className="text-[11px] text-[#B6BBD9] leading-relaxed">
-                    Select eligible Cloudflare Workers Free hosting with Business Plus and receive <strong className="text-white">18% off</strong> our qualifying service fee (<span className="text-[#AD8820] font-bold">{cloudflarePromo.discountedPriceFormatted}</span>).
+                    Standard Cloudflare Workers Free offer gives <strong className="text-white">18% off</strong> Business Plus ({cloudflarePromo.discountedPriceFormatted}), and our active <strong className="text-[#8CF0B9]">Christmas 40% OFF Sale</strong> lowers Business Plus even further to <span className="text-[#F7D560] font-bold">{cloudflarePromo.christmasPriceFormatted}</span>!
                   </p>
                 </div>
               </div>

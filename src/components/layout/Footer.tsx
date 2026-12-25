@@ -26,9 +26,10 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-[#0D0F14] text-[#B6BBD9] border-t border-white/10 pt-20 pb-28 md:pb-12 relative overflow-hidden">
-      {/* Multi-tone Ambient Wash (Mist + Harvest + Forest) */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-[#AD8820]/8 rounded-full blur-[160px] pointer-events-none" />
+    <footer className="bg-[#09150F] text-[#D6E6DC] border-t border-[#3BB371]/25 pt-20 pb-28 md:pb-12 relative overflow-hidden">
+      {/* Christmas Alpine Pine + Crimson + Champagne Wash */}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-[#3BB371]/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-[420px] h-[240px] bg-[#C8282E]/8 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-white/10">

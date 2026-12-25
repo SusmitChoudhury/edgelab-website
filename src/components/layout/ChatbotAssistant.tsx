@@ -68,7 +68,7 @@ const FormattedMessage: React.FC<{
           <tbody>
             {dataRows.map((r, rIdx) => {
               const cells = parseCells(r);
-              const isRecommended = r.includes('RECOMMENDED') || r.includes('⭐') || r.includes('14,999') || r.includes('Business Plus');
+              const isRecommended = r.includes('RECOMMENDED') || r.includes('⭐') || r.includes('8,999.40') || r.includes('539.40') || r.includes('Business Plus');
               return (
                 <tr
                   key={rIdx}
@@ -225,7 +225,7 @@ const FormattedMessage: React.FC<{
   }
 
   // If plans or pricing were mentioned, append quick CTA action chips
-  const hasPlans = content.includes('Starter') || content.includes('Business Plus') || content.includes('14,999') || content.includes('899') || content.includes('EdgeCare');
+  const hasPlans = content.includes('Starter') || content.includes('Business Plus') || content.includes('8,999.40') || content.includes('539.40') || content.includes('EdgeCare');
 
   return (
     <div>
@@ -260,7 +260,7 @@ const FormattedMessage: React.FC<{
 export const ChatbotAssistant: React.FC = () => {
   const { currency, pricingTiers } = useCurrency();
   const businessPlusTier = pricingTiers.find((t) => t.id === 'business-plus');
-  const businessPlusPrice = businessPlusTier ? businessPlusTier.price : (currency === 'USD' ? '$899' : '₹14,999');
+  const businessPlusPrice = businessPlusTier ? businessPlusTier.price : (currency === 'USD' ? '$539.40' : '₹8,999.40');
 
   const [isOpen, setIsOpen] = useState(false);
   const [hasAutoOpened, setHasAutoOpened] = useState(false);
