@@ -27,24 +27,25 @@ export const PricingSection: React.FC = () => {
         </div>
 
         {/* 4-Tier Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-12 pt-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-12 pt-5">
           {pricingTiers.map((tier: PricingTierData) => {
             return (
               <SnowDriftCard key={tier.name} highlighted={tier.highlighted}>
                 <div
-                  className={`p-6 sm:p-8 pt-8 rounded-3xl h-full flex flex-col justify-between transition-all duration-300 relative ${
+                  className={`p-6 sm:p-8 rounded-3xl h-full flex flex-col justify-between transition-all duration-300 relative ${
                     tier.highlighted
                       ? 'bg-[#0F382A] text-white border-2 border-[#F7D560] shadow-[0_16px_40px_rgba(15,56,42,0.18)]'
                       : 'bg-white text-[#121A16] border border-[#DEEDE3] shadow-sm'
                   }`}
                 >
-                  {tier.badge && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#C8282E] text-white text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap z-30">
-                      {tier.badge}
-                    </div>
-                  )}
-
                   <div>
+                    {tier.badge && (
+                      <div className="mb-3">
+                        <span className="inline-flex px-3 py-1 rounded-full bg-[#C8282E] text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                          {tier.badge}
+                        </span>
+                      </div>
+                    )}
                     <div className="flex items-center justify-between mb-4">
                       <span
                         className={`text-xs font-mono uppercase tracking-widest font-bold ${

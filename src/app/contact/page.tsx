@@ -33,7 +33,7 @@ function ContactFormInner() {
     `Business Plus (${businessPlusTier?.price || '$539.40'} · 40% Off · 3 Mo Care)`,
     `EdgeCare (${edgeCareTier?.price || '$899.40'} · 40% Off · 6 Mo Care)`,
     `EdgeLab Ultimate (${ultimateTier?.price || '$1,499.40'} · 40% Off · Lifetime)`,
-    'Custom Project Scope (Christmas 40% Off / 26 Dec 50% Event)',
+    `Custom Project Scope (Christmas 40% Off All Websites · 26 Dec)`,
   ];
 
   const selectableServices = [
@@ -126,7 +126,7 @@ Hi EdgeLab, I have submitted our project brief and would like to connect with a 
         <div className="max-w-3xl mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C8282E] border border-[#F7D560]/45 text-xs font-mono font-bold uppercase tracking-wider text-white mb-4 shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-[#F7D560] animate-pulse" />
-            <span>CHRISTMAS 40% OFF ALL PLANS &bull; 50% ALL WEBSITES 26 DEC</span>
+            <span>CHRISTMAS 40% OFF ALL TYPES OF WEBSITES &bull; 26 DEC</span>
           </div>
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif text-[#212413] tracking-tight leading-[1.05] mb-6">
             Direct access to our <span className="italic font-light text-[#444F24]">directors.</span>

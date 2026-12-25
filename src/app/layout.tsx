@@ -36,11 +36,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'EdgeLab — Christmas Sale: 40% OFF All Plans · 50% OFF 26 Dec',
+    default: 'EdgeLab — Christmas Sale: 40% OFF All Types of Websites (26 Dec)',
     template: '%s | EdgeLab',
   },
   description:
-    'EdgeLab Christmas Edition: Flat 40% OFF every website & growth package plus 26 December 50% OFF celebration for all types of websites.',
+    'EdgeLab Christmas Edition: Flat 40% OFF all types of websites, packages & monthly running costs (26 December Celebration).',
   keywords: [
     'website development',
     'website design',

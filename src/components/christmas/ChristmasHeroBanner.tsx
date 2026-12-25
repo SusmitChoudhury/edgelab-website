@@ -4,6 +4,8 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { useCurrency } from '@/context/CurrencyContext';
+import { getSnowCrystalSprites } from '@/lib/christmas/snowSprites';
+import { SnowLedge } from './SnowLedge';
 
 interface ChristmasHeroBannerProps {
   compact?: boolean;
@@ -31,11 +33,10 @@ const FestiveChristmasTree: React.FC<{ className?: string; variant?: 'left' | 'r
     {/* Upper Pine Tier */}
     <path d="M60 22L85 58H35L60 22Z" fill="#1E5F3E" />
     <path d="M60 22L72 58H35L60 22Z" fill="#2A7C52" />
-    {/* Snow Frost on Upper Tier */}
     <path
       d="M60 22L70 37C67 39 63 36 60 39C57 36 53 39 50 37L60 22Z"
       fill="#FFFFFF"
-      fillOpacity="0.92"
+      fillOpacity="0.94"
     />
 
     {/* Middle Pine Tier */}
@@ -44,17 +45,16 @@ const FestiveChristmasTree: React.FC<{ className?: string; variant?: 'left' | 'r
     <path
       d="M36 74C42 78 48 73 54 77C60 80 68 74 75 78C80 80 85 77 88 78L97 92H23L36 74Z"
       fill="#FFFFFF"
-      fillOpacity="0.16"
+      fillOpacity="0.22"
     />
 
     {/* Lower Pine Tier */}
     <path d="M60 72L110 130H10L60 72Z" fill="#123F28" />
     <path d="M60 72L82 130H10L60 72Z" fill="#1B5A3A" />
-    {/* Snow Frost Edges on Bottom Boughs */}
     <path
       d="M21 116C28 120 35 115 42 119C50 123 58 117 65 120C74 124 84 117 94 121L102 121L110 130H10L21 116Z"
       fill="#FFFFFF"
-      fillOpacity="0.22"
+      fillOpacity="0.28"
     />
 
     {/* Gold Garland Ribbons */}
@@ -83,7 +83,7 @@ const FestiveChristmasTree: React.FC<{ className?: string; variant?: 'left' | 'r
       strokeOpacity="0.9"
     />
 
-    {/* Twinkling Ornaments (Crimson, Gold, Emerald) */}
+    {/* Twinkling Ornaments */}
     <circle
       cx={variant === 'left' ? 52 : 68}
       cy="48"
@@ -98,49 +98,24 @@ const FestiveChristmasTree: React.FC<{ className?: string; variant?: 'left' | 'r
       fill="#F7D560"
       className="christmas-twinkle-delayed"
     />
-    <circle
-      cx="43"
-      cy="80"
-      r="3.3"
-      fill="#3BB371"
-      className="christmas-twinkle"
-    />
-    <circle
-      cx="78"
-      cy="108"
-      r="3.8"
-      fill="#E13B3F"
-      className="christmas-twinkle-delayed"
-    />
-    <circle
-      cx="36"
-      cy="112"
-      r="3.6"
-      fill="#F7D560"
-      className="christmas-twinkle"
-    />
-    <circle
-      cx="59"
-      cy="101"
-      r="3.2"
-      fill="#FFFFFF"
-      className="christmas-twinkle-delayed"
-    />
+    <circle cx="43" cy="80" r="3.3" fill="#3BB371" className="christmas-twinkle" />
+    <circle cx="78" cy="108" r="3.8" fill="#E13B3F" className="christmas-twinkle-delayed" />
+    <circle cx="36" cy="112" r="3.6" fill="#F7D560" className="christmas-twinkle" />
+    <circle cx="59" cy="101" r="3.2" fill="#FFFFFF" className="christmas-twinkle-delayed" />
 
     {/* Trunk + Ground Snow */}
     <rect x="53" y="130" width="14" height="15" rx="3" fill="#5B3A24" />
-    <ellipse cx="60" cy="147" rx="36" ry="5.5" fill="#FFFFFF" fillOpacity="0.92" />
+    <ellipse cx="60" cy="147" rx="36" ry="5.5" fill="#FFFFFF" fillOpacity="0.95" />
   </svg>
 );
 
 /**
  * EdgeLab Interactive Christmas Decoration Strip (Above Hero & Pricing)
  *
- * Highlights:
- *  - Displays "50% OFF for All Types of Websites — 26 December" in a cursor-reactive
- *    glass holiday badge that follows the laptop cursor cleanly via rAF + GPU transform.
- *  - Flanked by frosted SVG Christmas Trees + local falling snow canvas + twinkling fairy lights.
- *  - Auto-optimizes cleanly on mobile (<768px) with responsive trees, GPU float motion, and zero lag.
+ * - Sits cleanly with brushable rooftop snow perched ABOVE its upper border via `<SnowLedge />`.
+ * - Displays "40% OFF for All Types of Websites • 26 December" inside a cursor-reactive
+ *   message card flanked by decorated Christmas Trees and rotating hexagonal snow crystals.
+ * - Wind physics inside the banner scatters falling crystals with fast cursor movement.
  */
 export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
   compact = false,
@@ -158,8 +133,8 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
 
   const targetOffsetRef = useRef({ x: 0, y: 0, active: false });
   const currentOffsetRef = useRef({ x: 0, y: 0 });
+  const bannerCursorRef = useRef({ x: -9999, y: -9999, vx: 0, vy: 0, lastT: 0, active: false });
 
-  // Local subtle snowfall + cursor-smoothing loop inside banner
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
@@ -169,6 +144,9 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
     if (!container || !canvas) return;
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
+
+    const sprites = getSnowCrystalSprites();
+    if (!sprites.length) return;
 
     let w = container.clientWidth || 1000;
     let h = container.clientHeight || 160;
@@ -188,15 +166,20 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
     const ro = new ResizeObserver(syncSize);
     ro.observe(container);
 
-    const count = isMobile ? 20 : 38;
+    const count = isMobile ? 18 : 34;
     const flakes = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: 1.2 + Math.random() * 1.9,
+      size: isMobile ? 8 + Math.random() * 6 : 10 + Math.random() * 8,
       vy: 0.45 + Math.random() * 0.55,
-      vx: (Math.random() - 0.5) * 0.3,
+      baseVx: (Math.random() - 0.5) * 0.3,
+      windVx: 0,
+      windVy: 0,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.025,
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.45 + Math.random() * 0.45,
+      alpha: 0.5 + Math.random() * 0.45,
+      spriteIdx: Math.random() < 0.25 ? 3 : Math.floor(Math.random() * 3),
     }));
 
     let rafId = 0;
@@ -210,10 +193,9 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
       const dt = Math.min(2, (now - last) / 16.667);
       last = now;
 
-      // 1. Lerp message parallax smoothly towards laptop cursor (or gentle idle sway on mobile)
+      // 1. Lerp parallax message smoothly toward cursor
       const target = targetOffsetRef.current;
       const curr = currentOffsetRef.current;
-
       const idleX = Math.sin(now * 0.0012) * (isMobile ? 4 : 6);
       const idleY = Math.cos(now * 0.0016) * 2.5;
       const desiredX = target.active && !isMobile ? target.x : idleX;
@@ -234,27 +216,63 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
         rightTreeRef.current.style.transform = `translate3d(${(-curr.x * 0.45).toFixed(2)}px, ${(-curr.y * 0.25).toFixed(2)}px, 0)`;
       }
 
-      // 2. Render banner snow & subtle wind deflection
+      // 2. Render banner snow crystals + aerodynamic gust wind
       ctx.clearRect(0, 0, w, h);
-      const windBias = curr.x * 0.015;
+      const ptr = bannerCursorRef.current;
+      const drag = Math.pow(0.94, dt);
+
+      // Apply pending velocity gust
+      if (ptr.active && Math.hypot(ptr.vx, ptr.vy) > 1.2) {
+        const speed = Math.hypot(ptr.vx, ptr.vy);
+        const radius = Math.min(180, 72 + speed * 2.1);
+        const rSq = radius * radius;
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          const rx = f.x - ptr.x;
+          const ry = f.y - ptr.y;
+          const dSq = rx * rx + ry * ry;
+          if (dSq < rSq) {
+            const dist = Math.sqrt(dSq) || 1;
+            const s = Math.pow(1 - dist / radius, 2);
+            f.windVx += ptr.vx * 0.32 * s + (rx / dist) * Math.min(6, speed * 0.2) * s;
+            f.windVy += ptr.vy * 0.22 * s + (ry / dist) * Math.min(4, speed * 0.14) * s;
+            f.rotSpeed += (ptr.vx >= 0 ? 1 : -1) * 0.04 * s;
+          }
+        }
+        ptr.vx *= 0.45;
+        ptr.vy *= 0.45;
+      }
+
+      const windBias = curr.x * 0.012;
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.phase += 0.025 * dt;
-        f.x += (f.vx + Math.sin(f.phase) * 0.25 + windBias) * dt;
-        f.y += f.vy * dt;
+        f.rot += f.rotSpeed * dt;
+        f.windVx *= drag;
+        f.windVy *= drag;
+        f.x += (f.baseVx + Math.sin(f.phase) * 0.28 + f.windVx + windBias) * dt;
+        f.y += (f.vy + f.windVy) * dt;
 
-        if (f.y > h + 4) {
-          f.y = -4;
+        if (f.y > h + 14) {
+          f.y = -12;
           f.x = Math.random() * w;
+          f.windVx = 0;
+          f.windVy = 0;
+        } else if (f.y < -28) {
+          f.y = h + 10;
         }
-        if (f.x > w + 4) f.x = -4;
-        else if (f.x < -4) f.x = w + 4;
+        if (f.x > w + 14) f.x = -12;
+        else if (f.x < -14) f.x = w + 12;
 
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
-        ctx.fill();
+        const sp = sprites[f.spriteIdx];
+        ctx.globalAlpha = f.alpha;
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.rot);
+        ctx.drawImage(sp, -f.size * 0.5, -f.size * 0.5, f.size, f.size);
+        ctx.restore();
       }
+      ctx.globalAlpha = 1;
 
       rafId = window.requestAnimationFrame(tick);
     };
@@ -270,8 +288,22 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1..1
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2; // -1..1
+    const lx = e.clientX - rect.left;
+    const ly = e.clientY - rect.top;
+
+    const ptr = bannerCursorRef.current;
+    const now = performance.now();
+    if (ptr.active && now - ptr.lastT < 100) {
+      ptr.vx = Math.max(-28, Math.min(28, lx - ptr.x));
+      ptr.vy = Math.max(-22, Math.min(22, ly - ptr.y));
+    }
+    ptr.x = lx;
+    ptr.y = ly;
+    ptr.lastT = now;
+    ptr.active = true;
+
+    const nx = (lx / rect.width - 0.5) * 2;
+    const ny = (ly / rect.height - 0.5) * 2;
     targetOffsetRef.current = {
       x: Math.max(-28, Math.min(28, nx * 28)),
       y: Math.max(-10, Math.min(10, ny * 10)),
@@ -281,113 +313,118 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
 
   const handleMouseLeave = () => {
     targetOffsetRef.current.active = false;
+    bannerCursorRef.current.active = false;
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pt-3">
+      {/* Outer wrapper keeps overflow-visible so snow settles ABOVE the banner top border */}
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className={`relative rounded-3xl overflow-hidden border border-[#3BB371]/35 bg-gradient-to-r from-[#0A1E14] via-[#132C1D] to-[#1E1015] shadow-[0_14px_45px_rgba(0,0,0,0.45)] ${
-          compact ? 'px-4 py-4 sm:px-7 sm:py-5' : 'px-4 py-5 sm:px-8 sm:py-6'
-        }`}
+        className="relative rounded-3xl overflow-visible shadow-[0_14px_45px_rgba(0,0,0,0.45)]"
       >
-        {/* Top Fairy Lights Strand */}
+        {/* Real accumulated snow sitting ON TOP of the main Christmas tab border */}
+        <SnowLedge variant="banner" peakHeight={18} insetPx={16} highlighted />
+
+        {/* Clipped inner holiday background */}
         <div
-          aria-hidden="true"
-          className="absolute top-0 inset-x-0 h-[3px] flex items-center justify-around opacity-90 pointer-events-none"
+          className={`relative rounded-3xl overflow-hidden border border-[#3BB371]/40 bg-gradient-to-r from-[#0A1E14] via-[#132C1D] to-[#1E1015] ${
+            compact ? 'px-4 py-4 sm:px-7 sm:py-5' : 'px-4 py-5 sm:px-8 sm:py-6'
+          }`}
         >
-          {Array.from({ length: 18 }).map((_, i) => (
-            <span
-              key={i}
-              className={`w-1.5 h-1.5 rounded-full ${
-                i % 3 === 0
-                  ? 'bg-[#F7D560] christmas-twinkle'
-                  : i % 3 === 1
-                    ? 'bg-[#E13B3F] christmas-twinkle-delayed'
-                    : 'bg-[#3BB371] christmas-twinkle'
-              }`}
-            />
-          ))}
-        </div>
-
-        {/* Dedicated Scene Snowfall Canvas */}
-        <canvas
-          ref={snowCanvasRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 w-full h-full z-0"
-        />
-
-        {/* Soft Festive Glow Wash */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_50%,rgba(59,179,113,0.16),transparent_40%),radial-gradient(circle_at_85%_50%,rgba(225,59,63,0.16),transparent_40%),radial-gradient(circle_at_50%_20%,rgba(247,213,96,0.14),transparent_55%)]"
-        />
-
-        {/* Main Decorative Layout: Left Christmas Tree + Cursor-Tracked Holiday Message + Right Christmas Tree */}
-        <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-5">
-          {/* Left Christmas Tree (Always visible on mobile & laptop!) */}
+          {/* Top Fairy Lights Strand */}
           <div
-            ref={leftTreeRef}
-            className="shrink-0 will-change-transform christmas-tree-sway"
+            aria-hidden="true"
+            className="absolute top-0 inset-x-0 h-[3px] flex items-center justify-around opacity-90 pointer-events-none"
           >
-            <FestiveChristmasTree
-              variant="left"
-              className={compact ? 'w-12 h-16 sm:w-16 sm:h-20' : 'w-14 h-20 sm:w-20 sm:h-24 lg:w-24 lg:h-28'}
-            />
+            {Array.from({ length: 18 }).map((_, i) => (
+              <span
+                key={i}
+                className={`w-1.5 h-1.5 rounded-full ${
+                  i % 3 === 0
+                    ? 'bg-[#F7D560] christmas-twinkle'
+                    : i % 3 === 1
+                      ? 'bg-[#E13B3F] christmas-twinkle-delayed'
+                      : 'bg-[#3BB371] christmas-twinkle'
+                }`}
+              />
+            ))}
           </div>
 
-          {/* Cursor-Reactive Center Message Card */}
-          <div className="flex-1 min-w-0 flex justify-center">
-            <div
-              ref={messageTrackRef}
-              className="will-change-transform w-full max-w-2xl rounded-2xl border border-white/20 bg-white/[0.08] backdrop-blur-md px-3.5 py-2.5 sm:px-6 sm:py-3.5 text-center shadow-[0_10px_30px_rgba(0,0,0,0.32)]"
-            >
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8282E] text-white text-[9px] sm:text-[10px] font-mono font-bold tracking-wider uppercase mb-1.5 shadow-xs">
-                <Sparkles className="w-2.5 h-2.5 text-[#F7D560]" />
-                <span>26 DECEMBER &bull; CHRISTMAS EVENT</span>
-              </div>
+          {/* Dedicated Scene Crystal Snowfall Canvas */}
+          <canvas
+            ref={snowCanvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 w-full h-full z-0"
+          />
 
-              <div className="text-sm sm:text-xl lg:text-2xl font-serif font-bold text-white leading-tight tracking-tight">
-                <span className="text-[#F7D560]">50% OFF</span> for All Types of Websites{' '}
-                <span className="italic font-light text-[#8CF0B9] whitespace-nowrap">
-                  &bull; 26 December
-                </span>
-              </div>
+          {/* Soft Festive Glow Wash */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_50%,rgba(59,179,113,0.16),transparent_40%),radial-gradient(circle_at_85%_50%,rgba(225,59,63,0.16),transparent_40%),radial-gradient(circle_at_50%_20%,rgba(247,213,96,0.14),transparent_55%)]"
+          />
 
-              <p className="text-[11px] sm:text-xs text-[#E2EFE7]/90 font-mono mt-1 leading-snug">
-                Christmas Theme Active: <strong className="text-[#F7D560]">40% OFF</strong> every package &amp; running cost right now (
-                {starterTier?.price} &ndash; {ultimateTier?.price})
-              </p>
+          {/* Main Decorative Layout: Left Christmas Tree + Cursor-Tracked Holiday Message + Right Christmas Tree */}
+          <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-5">
+            {/* Left Christmas Tree (Always visible on mobile & laptop) */}
+            <div ref={leftTreeRef} className="shrink-0 will-change-transform christmas-tree-sway">
+              <FestiveChristmasTree
+                variant="left"
+                className={compact ? 'w-12 h-16 sm:w-16 sm:h-20' : 'w-14 h-20 sm:w-20 sm:h-24 lg:w-24 lg:h-28'}
+              />
+            </div>
 
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-                <Link
-                  href={ctaHref}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#3BB371] hover:bg-[#329f63] text-[#07180F] text-[10px] sm:text-xs font-mono font-bold transition-colors shadow-xs whitespace-nowrap"
-                >
-                  <span>Claim 40% Off</span>
-                  <ArrowRight className="w-3 h-3 shrink-0" />
-                </Link>
-                <span className="hidden sm:inline text-[10px] font-mono text-white/70">
-                  Move cursor over snow on pricing tabs to brush it off
-                </span>
-                <span className="sm:hidden text-[10px] font-mono text-white/75">
-                  Swipe pricing card snow to clear
-                </span>
+            {/* Cursor-Reactive Center Message Card */}
+            <div className="flex-1 min-w-0 flex justify-center">
+              <div
+                ref={messageTrackRef}
+                className="will-change-transform w-full max-w-2xl rounded-2xl border border-white/20 bg-white/[0.08] backdrop-blur-md px-3.5 py-2.5 sm:px-6 sm:py-3.5 text-center shadow-[0_10px_30px_rgba(0,0,0,0.32)]"
+              >
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8282E] text-white text-[9px] sm:text-[10px] font-mono font-bold tracking-wider uppercase mb-1.5 shadow-xs">
+                  <Sparkles className="w-2.5 h-2.5 text-[#F7D560]" />
+                  <span>26 DECEMBER &bull; CHRISTMAS CELEBRATION</span>
+                </div>
+
+                <div className="text-sm sm:text-xl lg:text-2xl font-serif font-bold text-white leading-tight tracking-tight">
+                  <span className="text-[#F7D560]">40% OFF</span> for All Types of Websites{' '}
+                  <span className="italic font-light text-[#8CF0B9] whitespace-nowrap">
+                    &bull; 26 December
+                  </span>
+                </div>
+
+                <p className="text-[11px] sm:text-xs text-[#E2EFE7]/90 font-mono mt-1 leading-snug">
+                  Every package &amp; monthly running cost is{' '}
+                  <strong className="text-[#F7D560]">40% OFF</strong> ({starterTier?.price} &ndash;{' '}
+                  {ultimateTier?.price})
+                </p>
+
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                  <Link
+                    href={ctaHref}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#3BB371] hover:bg-[#329f63] text-[#07180F] text-[10px] sm:text-xs font-mono font-bold transition-colors shadow-xs whitespace-nowrap"
+                  >
+                    <span>Claim 40% Off</span>
+                    <ArrowRight className="w-3 h-3 shrink-0" />
+                  </Link>
+                  <span className="hidden sm:inline text-[10px] font-mono text-white/75">
+                    Brush cursor across snow perched on tabs &amp; cards to clear it
+                  </span>
+                  <span className="sm:hidden text-[10px] font-mono text-white/75">
+                    Swipe across snow on cards to brush away
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Right Christmas Tree (Always visible on mobile & laptop!) */}
-          <div
-            ref={rightTreeRef}
-            className="shrink-0 will-change-transform christmas-tree-sway-alt"
-          >
-            <FestiveChristmasTree
-              variant="right"
-              className={compact ? 'w-12 h-16 sm:w-16 sm:h-20' : 'w-14 h-20 sm:w-20 sm:h-24 lg:w-24 lg:h-28'}
-            />
+            {/* Right Christmas Tree (Always visible on mobile & laptop) */}
+            <div ref={rightTreeRef} className="shrink-0 will-change-transform christmas-tree-sway-alt">
+              <FestiveChristmasTree
+                variant="right"
+                className={compact ? 'w-12 h-16 sm:w-16 sm:h-20' : 'w-14 h-20 sm:w-20 sm:h-24 lg:w-24 lg:h-28'}
+              />
+            </div>
           </div>
         </div>
       </div>

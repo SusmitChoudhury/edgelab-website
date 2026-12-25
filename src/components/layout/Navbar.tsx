@@ -102,7 +102,7 @@ export const Navbar: React.FC = () => {
 
               {/* Quick WhatsApp Link */}
               <a
-                href={getWhatsAppUrl("Hi EdgeLab, I'd like to claim the 40% Christmas Sale / ask about the 26 Dec 50% offer.")}
+                href={getWhatsAppUrl("Hi EdgeLab, I'd like to claim the 40% Christmas Sale for all types of websites.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Direct WhatsApp Consultation"
@@ -214,7 +214,7 @@ export const Navbar: React.FC = () => {
               </Link>
 
               <a
-                href={getWhatsAppUrl("Hi EdgeLab, I want to claim the Christmas 40% off offer (or 26 Dec 50% special).")}
+                href={getWhatsAppUrl("Hi EdgeLab, I want to claim the Christmas 40% off offer for all types of websites.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 py-3.5 text-sm font-mono font-medium text-white bg-[#142B1E] border border-[#3BB371]/30 rounded-xl hover:bg-[#1a3a28] transition-all"
@@ -244,7 +244,7 @@ export const Navbar: React.FC = () => {
         aria-label="Mobile Quick Action Bar"
       >
         <a
-          href={getWhatsAppUrl("Hi EdgeLab, I'd like to claim the 40% Christmas discount / 26 Dec offer.")}
+          href={getWhatsAppUrl("Hi EdgeLab, I'd like to claim the 40% Christmas discount.")}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-3 rounded-full bg-[#13291C] border border-[#3BB371]/35 text-white text-xs font-mono font-semibold active:scale-95 transition-all shadow-xs"

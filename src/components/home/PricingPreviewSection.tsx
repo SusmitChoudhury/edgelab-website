@@ -7,13 +7,14 @@ import { getWhatsAppUrl } from '@/config/site';
 import { useCurrency } from '@/context/CurrencyContext';
 import { PricingSectionObserver } from '@/components/ui/PricingSectionObserver';
 import { SnowDriftCard } from '@/components/christmas/SnowDriftCard';
+import { SnowLedge } from '@/components/christmas/SnowLedge';
 
 export const PricingPreviewSection: React.FC = () => {
   const { pricingTiers, cloudflarePromo, monthlyRunningCost, regularMonthlyRunningCost } = useCurrency();
 
   return (
     <PricingSectionObserver id="pricing">
-      <section className="py-20 sm:py-28 bg-gradient-to-b from-[#0E1E16] via-[#12261C] to-[#0B1711] text-white border-y border-[#3BB371]/25 relative overflow-hidden">
+      <section className="py-20 sm:py-28 bg-gradient-to-b from-[#0E1E16] via-[#12261C] to-[#0B1711] text-white border-y border-[#3BB371]/25 relative overflow-x-clip">
         {/* Ambient Holiday Wash */}
         <div
           aria-hidden="true"
@@ -28,9 +29,12 @@ export const PricingPreviewSection: React.FC = () => {
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C8282E] border border-[#F7D560]/40 text-white text-xs font-mono font-bold uppercase tracking-wider mb-4 shadow-sm">
-                <Snowflake className="w-3.5 h-3.5 text-[#F7D560]" />
-                <span>04 &bull; CHRISTMAS PRICING (40% OFF EVERY PLAN)</span>
+              <div className="relative inline-flex mb-4 mt-2">
+                <SnowLedge variant="pill" peakHeight={9} insetPx={16} />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C8282E] border border-[#F7D560]/40 text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm">
+                  <Snowflake className="w-3.5 h-3.5 text-[#F7D560]" />
+                  <span>04 &bull; CHRISTMAS PRICING (40% OFF EVERY PLAN)</span>
+                </div>
               </div>
               <h2 className="text-3xl sm:text-5xl font-serif text-white tracking-tight leading-[1.12]">
                 Snow-Dusted Savings. <span className="italic font-light text-[#8CF0B9]">Flat 40% Off Every Tier.</span>
@@ -39,7 +43,7 @@ export const PricingPreviewSection: React.FC = () => {
                 Every website package &amp; monthly running cost is discounted <strong className="text-[#F7D560]">40% OFF</strong> for Christmas.{' '}
                 <span className="text-[#8CF0B9] font-mono text-xs sm:text-sm inline-flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 text-[#F7D560]" />
-                  <span>Tip: Pass your cursor (or swipe on mobile) across the snow stuck on each card edge to clear it.</span>
+                  <span>Move cursor through the snow perched on top of each card to brush it away.</span>
                 </span>
               </p>
             </div>
@@ -53,8 +57,8 @@ export const PricingPreviewSection: React.FC = () => {
             </Link>
           </div>
 
-          {/* 4 Interactive Snow-Dusted Pricing Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-12 pt-3">
+          {/* 4 Interactive Snow-Capped Pricing Cards Grid (Badge inside header so top border snow stays unobstructed) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-12 pt-5">
             {pricingTiers.map((tier) => {
               const isHighlighted = tier.highlighted;
               return (
@@ -64,26 +68,28 @@ export const PricingPreviewSection: React.FC = () => {
                   className={isHighlighted ? 'lg:-translate-y-2 z-10' : ''}
                 >
                   <div
-                    className={`p-6 sm:p-7 pt-8 rounded-3xl h-full flex flex-col justify-between transition-all duration-300 relative ${
+                    className={`p-6 sm:p-7 rounded-3xl h-full flex flex-col justify-between transition-all duration-300 relative ${
                       isHighlighted
                         ? 'bg-[#09150F] text-white border-2 border-[#F7D560] shadow-[0_20px_50px_rgba(0,0,0,0.45)]'
                         : 'bg-[#12261C]/95 text-white border border-[#3BB371]/35 hover:border-[#F7D560]/70 shadow-md'
                     }`}
                   >
-                    {/* Top Festive Discount Pill */}
-                    {tier.badge && (
-                      <div
-                        className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-md whitespace-nowrap z-30 ${
-                          isHighlighted
-                            ? 'bg-[#C8282E] text-white border border-[#F7D560]'
-                            : 'bg-[#1D4B32] text-[#F7D560] border border-[#3BB371]/50'
-                        }`}
-                      >
-                        {tier.badge}
-                      </div>
-                    )}
-
                     <div>
+                      {/* Discount Tag cleanly positioned below top border */}
+                      {tier.badge && (
+                        <div className="mb-3">
+                          <span
+                            className={`inline-flex px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-xs ${
+                              isHighlighted
+                                ? 'bg-[#C8282E] text-white border border-[#F7D560]/60'
+                                : 'bg-[#1D4B32] text-[#F7D560] border border-[#3BB371]/50'
+                            }`}
+                          >
+                            {tier.badge}
+                          </span>
+                        </div>
+                      )}
+
                       {/* Top Tier Label */}
                       <div className="flex items-center justify-between mb-3">
                         <span
@@ -171,20 +177,23 @@ export const PricingPreviewSection: React.FC = () => {
           </div>
 
           {/* Pricing Clarification Bar */}
-          <div className="p-4 rounded-2xl bg-[#0B1711]/90 border border-[#3BB371]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#D6E6DC] max-w-4xl mx-auto text-center sm:text-left shadow-sm">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#F7D560] shrink-0" />
-              <span className="font-semibold text-white">
-                Running costs are also 40% off at {monthlyRunningCost}/month (reg. {regularMonthlyRunningCost}/mo) after included free months.
-              </span>
-            </div>
+          <div className="relative mt-1 max-w-4xl mx-auto">
+            <SnowLedge variant="card" peakHeight={11} insetPx={18} />
+            <div className="p-4 rounded-2xl bg-[#0B1711]/90 border border-[#3BB371]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#D6E6DC] text-center sm:text-left shadow-sm">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#F7D560] shrink-0" />
+                <span className="font-semibold text-white">
+                  Running costs are also 40% off at {monthlyRunningCost}/month (reg. {regularMonthlyRunningCost}/mo) after included free months.
+                </span>
+              </div>
 
-            <Link
-              href="/pricing"
-              className="text-[#8CF0B9] font-semibold hover:text-[#F7D560] transition-colors shrink-0"
-            >
-              Review Full Christmas Pricing &amp; FAQ &rarr;
-            </Link>
+              <Link
+                href="/pricing"
+                className="text-[#8CF0B9] font-semibold hover:text-[#F7D560] transition-colors shrink-0"
+              >
+                Review Full Christmas Pricing &amp; FAQ &rarr;
+              </Link>
+            </div>
           </div>
         </div>
       </section>

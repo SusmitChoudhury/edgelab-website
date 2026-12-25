@@ -2,8 +2,8 @@
  * EdgeLab Official Currency & Christmas Campaign Pricing Architecture
  *
  * Provides centralized currency configuration, international USD package pricing,
- * Indian INR package pricing, active Christmas Sale (40% OFF across every plan
- * and monthly running cost + 26 December 50% OFF all-website showcase), and Intl.NumberFormat utilities.
+ * Indian INR package pricing, active Christmas Sale (40% OFF across every plan,
+ * website type & monthly running cost), and Intl.NumberFormat utilities.
  */
 
 export const SUPPORTED_CURRENCIES = ['USD', 'INR'] as const;
@@ -13,15 +13,13 @@ export const DEFAULT_CURRENCY: Currency = 'USD';
 
 /**
  * EdgeLab Christmas Sale Configuration
- * - 40% OFF every package & monthly running cost across the entire website
- * - Featured 50% OFF all website types banner highlight for 26 December
+ * - 40% OFF all types of websites, packages & monthly running costs
  */
 export const CHRISTMAS_SALE = {
   isActive: true,
   discountPercent: 40,
-  boxingDayDiscountPercent: 50,
   title: 'EdgeLab Christmas Sale',
-  shortBannerTitle: '50% OFF FOR ALL TYPES OF WEBSITES · 26 DECEMBER',
+  shortBannerTitle: '40% OFF FOR ALL TYPES OF WEBSITES · 26 DECEMBER',
   pricingBannerTitle: '40% OFF ALL PLANS & RUNNING COSTS',
   validUntilLabel: 'Christmas Week Special',
   specialDateLabel: '26 December',

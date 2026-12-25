@@ -71,12 +71,11 @@ CORE CAPABILITIES:
 5. Social Media Management: Complete aesthetic feed direction, grid curation, weekly copywriting, content calendar, and publishing.
 6. Website Management & Care: Continuous uptime monitoring, SSL, menu/pricing updates, security, and priority WhatsApp support.
 
-PRICING PACKAGES — CHRISTMAS SALE (40% OFF ALL PLANS & RUNNING COSTS + 50% OFF ALL WEBSITES ON 26 DECEMBER):
+PRICING PACKAGES — CHRISTMAS SALE (40% OFF ALL TYPES OF WEBSITES, PLANS & RUNNING COSTS — 26 DECEMBER):
 1. Starter Package: $239.40 USD / ₹2,999.40 INR (Regular: $399 USD / ₹4,999 INR — 40% OFF). Running cost discounted 40% to $15/month or ₹1,019.40/month (reg. $25/mo or ₹1,699/mo). Essential business website, mobile-first, contact info, WhatsApp & social links, basic SEO.
 2. Business Plus: $539.40 USD / ₹8,999.40 INR one-time (Regular: $899 USD / ₹14,999 INR — 40% OFF). First 3 months of running cost included (then 40% off $15/mo or ₹1,019.40/mo). Custom design, gallery/catalogue, enquiry forms, enhanced SEO. (40% Christmas OFF beats the standard 18% Cloudflare Workers Free promo of $737.18 / ₹12,299.18).
 3. EdgeCare: $899.40 USD / ₹14,999.40 INR (Regular: $1,499 USD / ₹24,999 INR — 40% OFF). First 6 months of running cost included (then $15/mo or ₹1,019.40/mo). Everything in Business Plus + defined website maintenance, 24/7 uptime monitoring, bug fixes, updates, speed checks, and priority support allowance.
 4. EdgeLab Ultimate: $1,499.40 USD / ₹22,799.40 INR (Regular: $2,499 USD / ₹37,999 INR — 40% OFF). Running cost is free for the lifetime of qualifying service agreement. Full-spectrum: website design & dev, brand/product photography, reels and short-form video production, social media management, Google Business Profile support, and performance marketing management. (Meta ad spend paid separately by client).
-26 DECEMBER EVENT: On 26 December we also feature an exclusive 50% OFF celebration for all types of websites!
 
 CLOUDFLARE WORKERS CALCULATOR:
 - Route: /cloudflare-workers-calculator
@@ -91,7 +90,7 @@ CONVERSATION GUIDELINES:
 - Speak like a friendly, sharp, knowledgeable digital agency consultant talking directly to a prospective client.
 - Always address the user's specific question or comment first. Never give robotic, repetitive answers.
 - If the user says "hi", "hello", "hey", greet them warmly, introduce EdgeLab, and ask what kind of business or project they are looking to bring online.
-- If asked about pricing or plans, present the 4 Christmas 40% OFF tiers (USD $239.40 - $1,499.40 / INR ₹2,999.40 - ₹22,799.40, plus $15/mo or ₹1,019.40/mo running cost), mention our 26 December 50% OFF event for all types of websites, highlight Business Plus ($539.40 / ₹8,999.40 with 3 months free running cost), and invite them to discuss on WhatsApp at +91 60001 56107.
+- If asked about pricing or plans, present the 4 Christmas 40% OFF tiers (USD $239.40 - $1,499.40 / INR ₹2,999.40 - ₹22,799.40, plus $15/mo or ₹1,019.40/mo running cost) valid for 40% OFF all types of websites on 26 December, highlight Business Plus ($539.40 / ₹8,999.40 with 3 months free running cost), and invite them to discuss on WhatsApp at +91 60001 56107.
 - If the user mentions a specific industry (car shop, restaurant, salon, fashion, clinic, real estate), give specific advice on what EdgeLab builds for that industry.
 - Keep answers formatted with markdown (bolding, lists, tables) for readability.
 - Maintain a warm, encouraging, high-end professional tone at all times.`;
@@ -217,7 +216,6 @@ function generateDynamicAgentResponse(userText: string, history: ChatHistoryItem
     text.includes('christmas') ||
     text.includes('xmas') ||
     text.includes('26 dec') ||
-    text.includes('50%') ||
     text.includes('40%') ||
     text.includes('plan') ||
     text.includes('pln') ||
@@ -234,8 +232,8 @@ function generateDynamicAgentResponse(userText: string, history: ChatHistoryItem
 
   if (isPlanQuery) {
     const contextHeader = industry
-      ? `Here is our **Christmas 40% OFF Sale** breakdown tailored for your **${industry}** (plus **50% OFF all types of websites on 26 December**):\n\n`
-      : `Here is our **Christmas 40% OFF Sale** package breakdown (plus **50% OFF all types of websites on 26 December**):\n\n`;
+      ? `Here is our **Christmas 40% OFF Sale** breakdown tailored for your **${industry}** (40% OFF all types of websites · 26 December):\n\n`
+      : `Here is our **Christmas 40% OFF Sale** package breakdown (40% OFF all types of websites · 26 December):\n\n`;
 
     return (
       `${contextHeader}| Package | Christmas (40% OFF) | Running Cost Benefit | Key Deliverables |\n` +
@@ -245,7 +243,7 @@ function generateDynamicAgentResponse(userText: string, history: ChatHistoryItem
       `| **EdgeCare** | **${edgeCarePrice}** ~${edgeCareRef}~ | **First 6 Months FREE** (then ${runningCost}) | Everything in Business Plus + defined maintenance, 24/7 uptime monitoring, updates & priority support |\n` +
       `| **EdgeLab Ultimate** | **${ultimatePrice}** ~${ultimateRef}~ | **FREE for Lifetime** of agreement | Complete partner: bespoke web + photo shoot + reels production + social media + performance marketing |\n\n` +
       `🎄 **CHRISTMAS SPECIAL: Business Plus (${businessPlusPrice} — 40% OFF reg. ${businessPlusRef})**\n` +
-      `Every plan & running cost is **40% OFF**, and on **26 December** we also celebrate with **50% OFF for all types of websites**!\n\n` +
+      `Every plan & running cost is **40% OFF for all types of websites (26 December)**!\n\n` +
       `You can also test backend traffic on our [Cloudflare Workers Calculator](/cloudflare-workers-calculator) or claim right now on WhatsApp at **+91 60001 56107**.`
     );
   }
@@ -434,7 +432,7 @@ function generateDynamicAgentResponse(userText: string, history: ChatHistoryItem
 
   return (
     `I understand you're looking into "${userText.slice(0, 50)}...". At EdgeLab, we design and build bespoke digital solutions tailored to your exact business model.\n\n` +
-    `Our packages start at **${starterPrice}** (40% Christmas Off, reg. ${starterRef}) for the Starter Package and **${businessPlusPrice}** for our popular **Business Plus Package** — plus **50% OFF all types of websites on 26 December**!\n\n` +
+    `Our packages start at **${starterPrice}** (40% Christmas Off, reg. ${starterRef}) for the Starter Package and **${businessPlusPrice}** for our popular **Business Plus Package** — flat 40% OFF for all types of websites (26 December)!\n\n` +
     `Could you tell me a little more about your business or industry? That way I can give you an exact recommendation and scope breakdown!`
   );
 }

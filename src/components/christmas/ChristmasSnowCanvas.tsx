@@ -2,26 +2,31 @@
 
 import React, { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
+import { getSnowCrystalSprites } from '@/lib/christmas/snowSprites';
 
-interface Flake {
+interface CrystalFlake {
   x: number;
   y: number;
-  r: number;
+  size: number;
   vy: number;
-  vx: number;
+  baseVx: number;
+  windVx: number;
+  windVy: number;
   phase: number;
+  rot: number;
+  rotSpeed: number;
   alpha: number;
-  layer: 0 | 1 | 2;
+  spriteIdx: number;
 }
 
 /**
- * Global GPU-lightweight Christmas Snowfall Backdrop
+ * Global GPU-Lightweight Realistic Snow Crystal Engine + Aerodynamic Cursor Wind Physics
  *
- * Performance system design:
- *  - Pre-renders a soft radial snowflake sprite to an offscreen canvas once (no per-frame gradient allocs).
- *  - Adapts flake count by viewport (22 flakes on mobile, 56 on desktop; slightly enriched on `/` and `/pricing`).
- *  - Cursor wind repulsion on fine-pointer laptop/desktop (passive listener, zero React state updates).
- *  - Pauses completely on hidden tabs or `prefers-reduced-motion: reduce`.
+ * - Renders pre-baked rotating 6-arm hexagonal ice crystal sprites (`snowSprites.ts`).
+ * - Tracks instantaneous pointer velocity `(mvx, mvy)` across the viewport: moving the cursor
+ *   (especially fast sweeps) generates an aerodynamic gust that catches, spins, and throws nearby
+ *   mid-air snow crystals away along the cursor trajectory.
+ * - Mobile-optimized (`dpr <= 1.25`, lighter particle budget, touch-swipe gust impulse, paused when hidden).
  */
 export const ChristmasSnowCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -36,26 +41,14 @@ export const ChristmasSnowCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    // Pre-render soft radial glow sprite once
-    const sprite = document.createElement('canvas');
-    sprite.width = 24;
-    sprite.height = 24;
-    const sCtx = sprite.getContext('2d');
-    if (sCtx) {
-      const g = sCtx.createRadialGradient(12, 12, 1, 12, 12, 11);
-      g.addColorStop(0, 'rgba(255, 255, 255, 1)');
-      g.addColorStop(0.45, 'rgba(240, 250, 255, 0.78)');
-      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      sCtx.fillStyle = g;
-      sCtx.fillRect(0, 0, 24, 24);
-    }
+    const sprites = getSnowCrystalSprites();
+    if (!sprites.length) return;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.25 : 1.5);
     let isMobile = width < 768;
-
-    const isHeavyHolidayPage = pathname === '/' || pathname === '/pricing';
+    let dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
+    const isHolidayShowcase = pathname === '/' || pathname === '/pricing';
 
     const resize = () => {
       width = window.innerWidth;
@@ -73,42 +66,95 @@ export const ChristmasSnowCanvas: React.FC = () => {
     window.addEventListener('resize', resize, { passive: true });
 
     const targetCount = isMobile
-      ? isHeavyHolidayPage
-        ? 28
+      ? isHolidayShowcase
+        ? 30
         : 18
-      : isHeavyHolidayPage
-        ? 64
-        : 36;
+      : isHolidayShowcase
+        ? 68
+        : 38;
 
-    const createFlake = (randomY = false): Flake => {
-      const layer = (Math.random() < 0.25 ? 2 : Math.random() < 0.65 ? 1 : 0) as 0 | 1 | 2;
-      const baseR = layer === 2 ? 3.2 + Math.random() * 2.2 : layer === 1 ? 2.1 + Math.random() * 1.4 : 1.3 + Math.random() * 0.9;
+    const createFlake = (randomY = false): CrystalFlake => {
+      // 72% crisp faceted snow crystals (variants 0..2), 28% distant soft bokeh crystal (3)
+      const isFar = Math.random() < 0.28;
+      const spriteIdx = isFar ? 3 : Math.floor(Math.random() * 3);
+      const size = isFar ? 7 + Math.random() * 5 : 10 + Math.random() * 11;
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -12 - Math.random() * 40,
-        r: baseR,
-        vy: layer === 2 ? 1.15 + Math.random() * 0.55 : layer === 1 ? 0.72 + Math.random() * 0.42 : 0.42 + Math.random() * 0.25,
-        vx: (Math.random() - 0.5) * 0.35,
+        y: randomY ? Math.random() * height : -18 - Math.random() * 48,
+        size,
+        vy: isFar ? 0.55 + Math.random() * 0.35 : 0.85 + Math.random() * 0.72,
+        baseVx: (Math.random() - 0.5) * 0.32,
+        windVx: 0,
+        windVy: 0,
         phase: Math.random() * Math.PI * 2,
-        alpha: layer === 2 ? 0.85 : layer === 1 ? 0.65 : 0.45,
-        layer,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.024,
+        alpha: isFar ? 0.42 + Math.random() * 0.22 : 0.72 + Math.random() * 0.26,
+        spriteIdx,
       };
     };
 
-    const flakes: Flake[] = Array.from({ length: targetCount }, () => createFlake(true));
+    const flakes: CrystalFlake[] = Array.from({ length: targetCount }, () => createFlake(true));
 
-    // Gentle cursor wind repulsion on desktop
-    const pointer = { x: -9999, y: -9999, active: false };
+    // Aerodynamic cursor velocity tracker (applied directly inside move handler -> zero missed fast whips!)
+    const pointer = { x: -9999, y: -9999, lastT: 0, active: false };
+
+    const injectWindGust = (cx: number, cy: number) => {
+      const now = performance.now();
+      if (!pointer.active || now - pointer.lastT > 120) {
+        pointer.x = cx;
+        pointer.y = cy;
+        pointer.lastT = now;
+        pointer.active = true;
+        return;
+      }
+
+      const dxCursor = cx - pointer.x;
+      const dyCursor = cy - pointer.y;
+      pointer.x = cx;
+      pointer.y = cy;
+      pointer.lastT = now;
+
+      const speed = Math.hypot(dxCursor, dyCursor);
+      if (speed < 1.2) return;
+
+      // Faster sweeps widen the air-wake cone and throw snow crystals forcefully
+      const wakeRadius = Math.min(230, 88 + speed * 2.5);
+      const wakeRadiusSq = wakeRadius * wakeRadius;
+      const clampVx = Math.max(-34, Math.min(34, dxCursor));
+      const clampVy = Math.max(-28, Math.min(28, dyCursor));
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        const rx = f.x - cx;
+        const ry = f.y - cy;
+        const distSq = rx * rx + ry * ry;
+        if (distSq < wakeRadiusSq) {
+          const dist = Math.sqrt(distSq) || 1;
+          const falloff = 1 - dist / wakeRadius;
+          const strength = falloff * falloff;
+
+          // Directional gust carry + bow-wave lateral scatter
+          f.windVx += clampVx * 0.34 * strength + (rx / dist) * Math.min(7.5, speed * 0.24) * strength;
+          f.windVy += clampVy * 0.25 * strength + (ry / dist) * Math.min(4.5, speed * 0.14) * strength;
+          f.rotSpeed += (clampVx >= 0 ? 1 : -1) * 0.045 * strength * Math.min(3, speed * 0.08);
+        }
+      }
+    };
+
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      pointer.active = true;
+      injectWindGust(e.clientX, e.clientY);
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) injectWindGust(t.clientX, t.clientY);
     };
     const onPointerLeave = () => {
       pointer.active = false;
     };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
     window.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
     let rafId = 0;
@@ -125,35 +171,49 @@ export const ChristmasSnowCanvas: React.FC = () => {
 
       ctx.clearRect(0, 0, width, height);
 
+      const drag = Math.pow(0.945, dt);
+      const rotDrag = Math.pow(0.97, dt);
+
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
-        f.phase += 0.018 * dt;
-        f.x += (f.vx + Math.sin(f.phase) * 0.32) * dt;
-        f.y += f.vy * dt;
+        f.phase += 0.019 * dt;
+        f.rot += f.rotSpeed * dt;
 
-        // Subtle cursor gust on desktop so flakes react cleanly around the pointer
-        if (pointer.active && !isMobile) {
-          const dx = f.x - pointer.x;
-          const dy = f.y - pointer.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < 9216 && distSq > 4) {
-            const dist = Math.sqrt(distSq);
-            const push = ((96 - dist) / 96) * 2.1 * dt;
-            f.x += (dx / dist) * push;
-            f.y += (dy / dist) * push * 0.4;
-          }
+        // Air resistance decays cursor wind impulses smoothly back to natural snow float
+        f.windVx *= drag;
+        f.windVy *= drag;
+        // Clamp subtle natural spin floor
+        if (Math.abs(f.rotSpeed) > 0.025) {
+          f.rotSpeed *= rotDrag;
         }
 
-        if (f.y > height + 14) {
-          f.y = -12;
+        const sway = Math.sin(f.phase) * 0.36;
+        f.x += (f.baseVx + sway + f.windVx) * dt;
+        f.y += (f.vy + f.windVy) * dt;
+
+        if (f.y > height + 22) {
+          f.y = -20;
           f.x = Math.random() * width;
+          f.windVx = 0;
+          f.windVy = 0;
+        } else if (f.y < -48) {
+          f.y = height + 18;
         }
-        if (f.x > width + 14) f.x = -12;
-        else if (f.x < -14) f.x = width + 12;
+        if (f.x > width + 24) f.x = -20;
+        else if (f.x < -24) f.x = width + 20;
 
-        const drawSize = f.r * 2.4;
+        const sprite = sprites[f.spriteIdx];
         ctx.globalAlpha = f.alpha;
-        ctx.drawImage(sprite, f.x - drawSize * 0.5, f.y - drawSize * 0.5, drawSize, drawSize);
+
+        if (f.spriteIdx === 3) {
+          ctx.drawImage(sprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
+        } else {
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate(f.rot);
+          ctx.drawImage(sprite, -f.size * 0.5, -f.size * 0.5, f.size, f.size);
+          ctx.restore();
+        }
       }
 
       ctx.globalAlpha = 1;
@@ -166,6 +226,7 @@ export const ChristmasSnowCanvas: React.FC = () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('pointerleave', onPointerLeave);
     };
   }, [pathname]);
@@ -174,7 +235,7 @@ export const ChristmasSnowCanvas: React.FC = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[35] pointer-events-none"
+      className="fixed inset-0 z-[45] pointer-events-none"
       style={{ willChange: 'transform' }}
     />
   );

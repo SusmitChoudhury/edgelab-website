@@ -15,6 +15,7 @@ import { useCurrency } from '@/context/CurrencyContext';
 import { PricingSectionObserver } from '@/components/ui/PricingSectionObserver';
 import { ChristmasHeroBanner } from '@/components/christmas/ChristmasHeroBanner';
 import { SnowDriftCard } from '@/components/christmas/SnowDriftCard';
+import { SnowLedge } from '@/components/christmas/SnowLedge';
 
 export default function PricingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -28,8 +29,8 @@ export default function PricingPage() {
 
   const faqs = [
     {
-      q: 'How does the 40% Christmas Sale work across plans & running costs?',
-      a: `For our Christmas celebration, every EdgeLab package setup fee AND monthly running cost is discounted by 40% (${starterTier?.price} Starter, ${businessPlusTier?.price} Business Plus, ${edgeCareTier?.price} EdgeCare, ${ultimateTier?.price} EdgeLab Ultimate, and ${monthlyRunningCost}/month running cost instead of ${regularMonthlyRunningCost}/month). In addition, check out our 26 December 50% OFF event for all types of websites in the Christmas banner above!`,
+      q: 'How does the 40% Christmas Sale work across all types of websites & plans?',
+      a: `For our Christmas & 26 December celebration, every EdgeLab package setup fee AND monthly running cost is discounted by 40% (${starterTier?.price} Starter, ${businessPlusTier?.price} Business Plus, ${edgeCareTier?.price} EdgeCare, ${ultimateTier?.price} EdgeLab Ultimate, and ${monthlyRunningCost}/month running cost instead of ${regularMonthlyRunningCost}/month) across all types of websites!`,
     },
     {
       q: 'How does the included running cost benefit work?',
@@ -51,7 +52,7 @@ export default function PricingPage() {
 
   return (
     <PricingSectionObserver id="pricing">
-      <div className="pt-24 sm:pt-28 pb-24 bg-[#0B1711] text-white min-h-screen relative overflow-hidden">
+      <div className="pt-24 sm:pt-28 pb-24 bg-[#0B1711] text-white min-h-screen relative overflow-x-clip">
         {/* Festive Pine, Crimson & Champagne Ambient Lighting */}
         <div
           className="absolute top-0 left-1/4 w-[900px] h-[420px] bg-[#3BB371]/12 rounded-full blur-[150px] pointer-events-none"
@@ -70,9 +71,12 @@ export default function PricingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Page Header */}
           <div className="max-w-3xl mb-14">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C8282E] border border-[#F7D560]/45 text-white text-xs font-mono font-bold uppercase tracking-wider mb-4 shadow-sm">
-              <Snowflake className="w-3.5 h-3.5 text-[#F7D560]" />
-              <span>CHRISTMAS EDITION &bull; 40% OFF ALL PACKAGES</span>
+            <div className="relative inline-flex mb-4 mt-2">
+              <SnowLedge variant="pill" peakHeight={9} insetPx={16} />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#C8282E] border border-[#F7D560]/45 text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm">
+                <Snowflake className="w-3.5 h-3.5 text-[#F7D560]" />
+                <span>CHRISTMAS EDITION &bull; 40% OFF ALL TYPES OF WEBSITES</span>
+              </div>
             </div>
 
             <h1 className="text-4xl sm:text-6xl font-serif text-white tracking-tight leading-[1.05] mb-5">
@@ -83,13 +87,13 @@ export default function PricingPage() {
               Every setup fee and monthly running cost is reduced by <strong className="text-[#F7D560]">40% OFF</strong>.{' '}
               <span className="inline-flex items-center gap-1 text-sm font-mono text-[#8CF0B9]">
                 <Sparkles className="w-3.5 h-3.5 text-[#F7D560]" />
-                <span>Pass your cursor or swipe across any card edge to clear fallen snow smoothly.</span>
+                <span>Move your cursor across the snow piled on top of any card to brush it away.</span>
               </span>
             </p>
           </div>
 
-          {/* 4 Approved Pricing Cards Grid with Brushable Snow */}
-          <div id="pricing-cards" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 items-stretch pt-3">
+          {/* 4 Approved Pricing Cards Grid with Brushable Top-Border Snow */}
+          <div id="pricing-cards" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 items-stretch pt-5">
             {pricingTiers.map((tier) => {
               const isHighlighted = tier.highlighted;
               const isBusinessPlus = tier.id === 'business-plus';
@@ -105,26 +109,28 @@ export default function PricingPage() {
                   className={isHighlighted ? 'lg:-translate-y-2 z-10' : ''}
                 >
                   <div
-                    className={`p-6 sm:p-7 pt-8 rounded-3xl h-full flex flex-col justify-between transition-all duration-300 relative ${
+                    className={`p-6 sm:p-7 rounded-3xl h-full flex flex-col justify-between transition-all duration-300 relative ${
                       isHighlighted
                         ? 'bg-[#09150F] text-white border-2 border-[#F7D560] shadow-2xl'
                         : 'bg-[#12261C]/95 text-white border border-[#3BB371]/35 hover:border-[#F7D560]/70 shadow-md'
                     }`}
                   >
-                    {/* Discount Badge */}
-                    {tier.badge && (
-                      <div
-                        className={`absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-md whitespace-nowrap z-30 ${
-                          isHighlighted
-                            ? 'bg-[#C8282E] text-white border border-[#F7D560]'
-                            : 'bg-[#1D4B32] text-[#F7D560] border border-[#3BB371]/50'
-                        }`}
-                      >
-                        {tier.badge}
-                      </div>
-                    )}
-
                     <div>
+                      {/* Discount Badge inside upper header so top roof border snow sits cleanly uninterrupted */}
+                      {tier.badge && (
+                        <div className="mb-3">
+                          <span
+                            className={`inline-flex px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider shadow-xs ${
+                              isHighlighted
+                                ? 'bg-[#C8282E] text-white border border-[#F7D560]/60'
+                                : 'bg-[#1D4B32] text-[#F7D560] border border-[#3BB371]/50'
+                            }`}
+                          >
+                            {tier.badge}
+                          </span>
+                        </div>
+                      )}
+
                       <div className="flex items-center justify-between mb-3">
                         <span
                           className={`text-xs font-mono font-bold uppercase tracking-wider ${
@@ -225,38 +231,41 @@ export default function PricingPage() {
           </div>
 
           {/* Cloudflare Calculator Promotional Banner */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#102118] text-white border border-[#3BB371]/35 mb-14 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#F7D560]">
-                <Server className="w-4 h-4 text-[#F6821F]" />
-                <span>CLOUDFLARE WORKERS CAMPAIGN</span>
+          <div className="relative mt-1 mb-14">
+            <SnowLedge variant="card" peakHeight={13} insetPx={16} />
+            <div className="p-6 sm:p-8 rounded-3xl bg-[#102118] text-white border border-[#3BB371]/35 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-xs font-mono text-[#F7D560]">
+                  <Server className="w-4 h-4 text-[#F6821F]" />
+                  <span>CLOUDFLARE WORKERS CAMPAIGN</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-serif text-white">
+                  Want to see if your backend can run on Cloudflare Workers Free?
+                </h3>
+                <p className="text-xs sm:text-sm text-[#D6E6DC]/85 font-light">
+                  Use our interactive calculator to estimate daily backend requests, explore plan limits, and pair zero-fee architecture with Christmas pricing.
+                </p>
               </div>
-              <h3 className="text-xl sm:text-2xl font-serif text-white">
-                Want to see if your backend can run on Cloudflare Workers Free?
-              </h3>
-              <p className="text-xs sm:text-sm text-[#D6E6DC]/85 font-light">
-                Use our interactive calculator to estimate daily backend requests, explore plan limits, and pair zero-fee architecture with Christmas pricing.
-              </p>
-            </div>
 
-            <Link
-              href="/cloudflare-workers-calculator"
-              className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] rounded-full bg-[#C8282E] hover:bg-[#b02026] text-white text-xs font-bold tracking-wide transition-all shrink-0 border border-[#F7D560]/40 active:scale-[0.98]"
-            >
-              <span>Launch Cloudflare Calculator</span>
-              <ArrowRight className="w-4 h-4 text-[#F7D560]" />
-            </Link>
+              <Link
+                href="/cloudflare-workers-calculator"
+                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] rounded-full bg-[#C8282E] hover:bg-[#b02026] text-white text-xs font-bold tracking-wide transition-all shrink-0 border border-[#F7D560]/40 active:scale-[0.98]"
+              >
+                <span>Launch Cloudflare Calculator</span>
+                <ArrowRight className="w-4 h-4 text-[#F7D560]" />
+              </Link>
+            </div>
           </div>
 
           {/* Pricing Terms & Disclosures */}
           <div className="p-6 rounded-3xl bg-[#102118]/90 border border-[#3BB371]/30 mb-14 text-xs text-[#D6E6DC]/90 space-y-2">
-            <h4 className="font-serif font-bold text-sm text-[#F7D560]">Official Christmas Pricing Conditions (40% Off All Plans):</h4>
+            <h4 className="font-serif font-bold text-sm text-[#F7D560]">Official Christmas Pricing Conditions (40% Off All Types of Websites):</h4>
             <ul className="list-disc list-inside space-y-1.5 leading-relaxed">
               <li><strong>Starter:</strong> {starterTier?.price} one-time (was {starterTier?.regularPrice}). Running cost discounted 40% to {monthlyRunningCost}/month (was {regularMonthlyRunningCost}/month).</li>
               <li><strong>Business Plus:</strong> {businessPlusTier?.price} one-time (was {businessPlusTier?.regularPrice}). First 3 months running cost free, then {monthlyRunningCost}/month.</li>
               <li><strong>EdgeCare:</strong> {edgeCareTier?.price} one-time (was {edgeCareTier?.regularPrice}). First 6 months running cost free, then {monthlyRunningCost}/month.</li>
               <li><strong>EdgeLab Ultimate:</strong> {ultimateTier?.price} one-time (was {ultimateTier?.regularPrice}). Running cost free for the lifetime of the qualifying service agreement under clear written terms.</li>
-              <li><strong>26 December Event:</strong> Featured 50% OFF all types of websites spotlight runs on 26 December — ask our concierge directly on WhatsApp to lock your slot.</li>
+              <li><strong>26 December Offer:</strong> Flat 40% OFF for all types of websites — message our concierge directly on WhatsApp to lock your build slot.</li>
             </ul>
           </div>
 
@@ -267,7 +276,7 @@ export default function PricingPage() {
                 Christmas Investment &amp; Service FAQ
               </h2>
               <p className="text-xs text-[#8CF0B9] mt-1">
-                Transparent answers on 40% Christmas pricing and 26 December event eligibility.
+                Transparent answers on 40% Christmas pricing for all types of websites.
               </p>
             </div>
 
