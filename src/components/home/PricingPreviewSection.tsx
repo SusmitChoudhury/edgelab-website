@@ -8,6 +8,11 @@ import { useCurrency } from '@/context/CurrencyContext';
 import { PricingSectionObserver } from '@/components/ui/PricingSectionObserver';
 import { SnowDriftCard } from '@/components/christmas/SnowDriftCard';
 import { SnowLedge } from '@/components/christmas/SnowLedge';
+import {
+  ChristmasStringLights,
+  HollyCornerAccent,
+  WrappedGiftsCluster,
+} from '@/components/christmas/ChristmasDecorations';
 
 export const PricingPreviewSection: React.FC = () => {
   const { pricingTiers, cloudflarePromo, monthlyRunningCost, regularMonthlyRunningCost } = useCurrency();
@@ -15,6 +20,13 @@ export const PricingPreviewSection: React.FC = () => {
   return (
     <PricingSectionObserver id="pricing">
       <section className="py-20 sm:py-28 bg-gradient-to-b from-[#0E1E16] via-[#12261C] to-[#0B1711] text-white border-y border-[#3BB371]/25 relative overflow-x-clip">
+        {/* Draped Fairy Lights Across Pricing Section Top */}
+        <ChristmasStringLights
+          variant="section"
+          bulbCount={24}
+          className="absolute top-0 inset-x-0 h-7 sm:h-8 z-20 opacity-95"
+        />
+
         {/* Ambient Holiday Wash */}
         <div
           aria-hidden="true"
@@ -48,13 +60,16 @@ export const PricingPreviewSection: React.FC = () => {
               </p>
             </div>
 
-            <Link
-              href="/pricing"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] rounded-full bg-[#C8282E] hover:bg-[#b02026] text-white text-xs font-bold tracking-wide transition-all self-start md:self-end shrink-0 shadow-sm border border-[#F7D560]/40 active:scale-[0.98]"
-            >
-              <span>Compare All 40% Off Details</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#F7D560]" />
-            </Link>
+            <div className="flex items-end gap-4 self-start md:self-end shrink-0">
+              <WrappedGiftsCluster size="sm" className="hidden sm:block" />
+              <Link
+                href="/pricing"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] rounded-full bg-[#C8282E] hover:bg-[#b02026] text-white text-xs font-bold tracking-wide transition-all shadow-sm border border-[#F7D560]/40 active:scale-[0.98]"
+              >
+                <span>Compare All 40% Off Details</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#F7D560]" />
+              </Link>
+            </div>
           </div>
 
           {/* 4 Interactive Snow-Capped Pricing Cards Grid (Badge inside header so top border snow stays unobstructed) */}
@@ -74,6 +89,9 @@ export const PricingPreviewSection: React.FC = () => {
                         : 'bg-[#12261C]/95 text-white border border-[#3BB371]/35 hover:border-[#F7D560]/70 shadow-md'
                     }`}
                   >
+                    {isHighlighted && (
+                      <HollyCornerAccent className="pointer-events-none absolute -top-2.5 -right-2 w-10 h-9 z-20 drop-shadow-md" />
+                    )}
                     <div>
                       {/* Discount Tag cleanly positioned below top border */}
                       {tier.badge && (

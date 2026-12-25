@@ -16,6 +16,7 @@ import { PricingSectionObserver } from '@/components/ui/PricingSectionObserver';
 import { ChristmasHeroBanner } from '@/components/christmas/ChristmasHeroBanner';
 import { SnowDriftCard } from '@/components/christmas/SnowDriftCard';
 import { SnowLedge } from '@/components/christmas/SnowLedge';
+import { HollyCornerAccent, WrappedGiftsCluster } from '@/components/christmas/ChristmasDecorations';
 
 export default function PricingPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -115,6 +116,9 @@ export default function PricingPage() {
                         : 'bg-[#12261C]/95 text-white border border-[#3BB371]/35 hover:border-[#F7D560]/70 shadow-md'
                     }`}
                   >
+                    {isHighlighted && (
+                      <HollyCornerAccent className="pointer-events-none absolute -top-2.5 -right-2 w-10 h-9 z-20 drop-shadow-md" />
+                    )}
                     <div>
                       {/* Discount Badge inside upper header so top roof border snow sits cleanly uninterrupted */}
                       {tier.badge && (
@@ -247,13 +251,16 @@ export default function PricingPage() {
                 </p>
               </div>
 
-              <Link
-                href="/cloudflare-workers-calculator"
-                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] rounded-full bg-[#C8282E] hover:bg-[#b02026] text-white text-xs font-bold tracking-wide transition-all shrink-0 border border-[#F7D560]/40 active:scale-[0.98]"
-              >
-                <span>Launch Cloudflare Calculator</span>
-                <ArrowRight className="w-4 h-4 text-[#F7D560]" />
-              </Link>
+              <div className="flex items-center gap-4 shrink-0">
+                <WrappedGiftsCluster size="sm" className="hidden md:block" />
+                <Link
+                  href="/cloudflare-workers-calculator"
+                  className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[46px] rounded-full bg-[#C8282E] hover:bg-[#b02026] text-white text-xs font-bold tracking-wide transition-all shrink-0 border border-[#F7D560]/40 active:scale-[0.98]"
+                >
+                  <span>Launch Cloudflare Calculator</span>
+                  <ArrowRight className="w-4 h-4 text-[#F7D560]" />
+                </Link>
+              </div>
             </div>
           </div>
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
+import { SantaSleighFlyby } from '@/components/christmas/SantaSleighFlyby';
 import { ServicesOverview } from '@/components/home/ServicesOverview';
 import { SelectedWorkSection } from '@/components/home/SelectedWorkSection';
 import { HowWeWorkSection } from '@/components/home/HowWeWorkSection';
@@ -19,8 +20,11 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* 01 — Hero Section: Build Your Digital Presence. Grow Your Business. */}
-      <Hero />
+      {/* 01 — Homepage Hero Sky + Santa Flyby */}
+      <div className="relative overflow-x-clip">
+        <SantaSleighFlyby />
+        <Hero />
+      </div>
 
       {/* 02 — Services Overview: 10 Actual EdgeLab Service Disciplines */}
       <ServicesOverview />

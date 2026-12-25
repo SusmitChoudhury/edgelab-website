@@ -8,6 +8,11 @@ import { getWhatsAppUrl, CONTACT } from '@/config/site';
 import { useCurrency } from '@/context/CurrencyContext';
 import { ChristmasHeroBanner } from '@/components/christmas/ChristmasHeroBanner';
 import { SnowLedge } from '@/components/christmas/SnowLedge';
+import {
+  HangingOrnaments,
+  HollyCornerAccent,
+  WrappedGiftsCluster,
+} from '@/components/christmas/ChristmasDecorations';
 
 export const Hero: React.FC = () => {
   const { cloudflarePromo, pricingTiers } = useCurrency();
@@ -32,7 +37,7 @@ export const Hero: React.FC = () => {
 
       {/* ── Interactive Christmas Tree + Snowfall Banner Above Hero ── */}
       <div className="mb-8 sm:mb-12">
-        <ChristmasHeroBanner ctaHref="/#pricing" />
+        <ChristmasHeroBanner ctaHref="/#pricing" showSantaReplay />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -69,6 +74,7 @@ export const Hero: React.FC = () => {
             <div className="relative mt-1">
               <SnowLedge variant="card" peakHeight={14} insetPx={14} />
               <div className="relative p-4 sm:p-5 rounded-2xl bg-[#112018]/95 border border-[#C8282E]/55 hover:border-[#F7D560]/70 transition-all shadow-[0_6px_30px_rgba(200,40,46,0.16)] group">
+                <HollyCornerAccent className="pointer-events-none absolute -top-2.5 -right-2 w-10 h-9 z-20 drop-shadow-md" />
                 <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 mb-2.5">
                   <div className="flex items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C8282E] text-white text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase">
@@ -106,6 +112,7 @@ export const Hero: React.FC = () => {
                   >
                     Brush snow off pricing cards below &darr;
                   </Link>
+                  <WrappedGiftsCluster size="xs" className="hidden sm:block ml-auto" />
                 </div>
               </div>
             </div>
@@ -160,6 +167,9 @@ export const Hero: React.FC = () => {
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B1210]/90 via-transparent to-transparent pointer-events-none" />
+
+                {/* Hanging Holiday Ornaments Inside Top Corner of Studio Frame */}
+                <HangingOrnaments className="hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 w-16 h-16 z-20 opacity-95 drop-shadow-md" />
 
                 <div className="absolute top-5 left-5 right-5 flex items-center justify-between pointer-events-none">
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B1210]/85 backdrop-blur-md border border-[#3BB371]/40 text-[11px] font-mono text-[#D6E6DC] shadow-md">

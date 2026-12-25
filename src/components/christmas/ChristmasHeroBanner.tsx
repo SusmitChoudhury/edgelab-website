@@ -6,10 +6,16 @@ import { Sparkles, ArrowRight } from 'lucide-react';
 import { useCurrency } from '@/context/CurrencyContext';
 import { getSnowCrystalSprites } from '@/lib/christmas/snowSprites';
 import { SnowLedge } from './SnowLedge';
+import {
+  ChristmasStringLights,
+  HangingOrnaments,
+  WrappedGiftsCluster,
+} from './ChristmasDecorations';
 
 interface ChristmasHeroBannerProps {
   compact?: boolean;
   ctaHref?: string;
+  showSantaReplay?: boolean;
 }
 
 const FestiveChristmasTree: React.FC<{ className?: string; variant?: 'left' | 'right' }> = ({
@@ -120,6 +126,7 @@ const FestiveChristmasTree: React.FC<{ className?: string; variant?: 'left' | 'r
 export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
   compact = false,
   ctaHref = '/pricing',
+  showSantaReplay = false,
 }) => {
   const { pricingTiers } = useCurrency();
   const starterTier = pricingTiers.find((t) => t.id === 'starter');
@@ -334,24 +341,16 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
             compact ? 'px-4 py-4 sm:px-7 sm:py-5' : 'px-4 py-5 sm:px-8 sm:py-6'
           }`}
         >
-          {/* Top Fairy Lights Strand */}
-          <div
-            aria-hidden="true"
-            className="absolute top-0 inset-x-0 h-[3px] flex items-center justify-around opacity-90 pointer-events-none"
-          >
-            {Array.from({ length: 18 }).map((_, i) => (
-              <span
-                key={i}
-                className={`w-1.5 h-1.5 rounded-full ${
-                  i % 3 === 0
-                    ? 'bg-[#F7D560] christmas-twinkle'
-                    : i % 3 === 1
-                      ? 'bg-[#E13B3F] christmas-twinkle-delayed'
-                      : 'bg-[#3BB371] christmas-twinkle'
-                }`}
-              />
-            ))}
-          </div>
+          {/* Draped Glowing Christmas String Lights Strand */}
+          <ChristmasStringLights
+            variant="banner"
+            bulbCount={22}
+            className="absolute top-0 inset-x-0 h-7 z-20 opacity-95"
+          />
+
+          {/* Subtle Hanging Bauble Ornaments in Upper Corners (Desktop/Tablet) */}
+          <HangingOrnaments className="hidden md:block absolute top-1 left-20 w-12 h-14 z-10 opacity-90" />
+          <HangingOrnaments className="hidden md:block absolute top-1 right-20 w-12 h-14 z-10 opacity-90" />
 
           {/* Dedicated Scene Crystal Snowfall Canvas */}
           <canvas
@@ -368,11 +367,17 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
 
           {/* Main Decorative Layout: Left Christmas Tree + Cursor-Tracked Holiday Message + Right Christmas Tree */}
           <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-5">
-            {/* Left Christmas Tree (Always visible on mobile & laptop) */}
-            <div ref={leftTreeRef} className="shrink-0 will-change-transform christmas-tree-sway">
-              <FestiveChristmasTree
-                variant="left"
-                className={compact ? 'w-12 h-16 sm:w-16 sm:h-20' : 'w-14 h-20 sm:w-20 sm:h-24 lg:w-24 lg:h-28'}
+            {/* Left Christmas Tree + Wrapped Gift Boxes */}
+            <div ref={leftTreeRef} className="shrink-0 relative flex items-end will-change-transform">
+              <div className="christmas-tree-sway">
+                <FestiveChristmasTree
+                  variant="left"
+                  className={compact ? 'w-12 h-16 sm:w-16 sm:h-20' : 'w-14 h-20 sm:w-20 sm:h-24 lg:w-24 lg:h-28'}
+                />
+              </div>
+              <WrappedGiftsCluster
+                size="xs"
+                className="-ml-4 sm:-ml-5 mb-0.5 drop-shadow-md"
               />
             </div>
 
@@ -408,6 +413,16 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
                     <span>Claim 40% Off</span>
                     <ArrowRight className="w-3 h-3 shrink-0" />
                   </Link>
+                  {showSantaReplay && (
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new CustomEvent('edgelab:replay-santa'))}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#C8282E]/90 hover:bg-[#b02026] text-white text-[10px] font-mono font-semibold border border-[#F7D560]/40 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Sparkles className="w-2.5 h-2.5 text-[#F7D560]" />
+                      <span>Fly Santa</span>
+                    </button>
+                  )}
                   <span className="hidden sm:inline text-[10px] font-mono text-white/75">
                     Brush cursor across snow perched on tabs &amp; cards to clear it
                   </span>
@@ -418,12 +433,19 @@ export const ChristmasHeroBanner: React.FC<ChristmasHeroBannerProps> = ({
               </div>
             </div>
 
-            {/* Right Christmas Tree (Always visible on mobile & laptop) */}
-            <div ref={rightTreeRef} className="shrink-0 will-change-transform christmas-tree-sway-alt">
-              <FestiveChristmasTree
-                variant="right"
-                className={compact ? 'w-12 h-16 sm:w-16 sm:h-20' : 'w-14 h-20 sm:w-20 sm:h-24 lg:w-24 lg:h-28'}
+            {/* Right Christmas Tree + Wrapped Gift Boxes */}
+            <div ref={rightTreeRef} className="shrink-0 relative flex items-end will-change-transform">
+              <WrappedGiftsCluster
+                size="xs"
+                flip
+                className="-mr-4 sm:-mr-5 mb-0.5 drop-shadow-md relative z-10"
               />
+              <div className="christmas-tree-sway-alt">
+                <FestiveChristmasTree
+                  variant="right"
+                  className={compact ? 'w-12 h-16 sm:w-16 sm:h-20' : 'w-14 h-20 sm:w-20 sm:h-24 lg:w-24 lg:h-28'}
+                />
+              </div>
             </div>
           </div>
         </div>

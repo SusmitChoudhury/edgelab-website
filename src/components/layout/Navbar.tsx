@@ -7,6 +7,7 @@ import { BrandLogo } from '../ui/BrandLogo';
 import { CurrencySwitcher } from '../ui/CurrencySwitcher';
 import { NAVIGATION_LINKS, getWhatsAppUrl, CONTACT } from '@/config/site';
 import { MessageSquare, ArrowRight, Menu, X, Phone, Snowflake } from 'lucide-react';
+import { ChristmasStringLights } from '../christmas/ChristmasDecorations';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -236,6 +237,12 @@ export const Navbar: React.FC = () => {
             </div>
           </div>
         )}
+        {/* Draped Christmas Fairy String Lights Hanging Along Header Edge */}
+        <ChristmasStringLights
+          variant="navbar"
+          bulbCount={28}
+          className="absolute top-full left-0 right-0 h-5 sm:h-6 opacity-95"
+        />
       </header>
 
       {/* ── Mobile Sticky Bottom Conversion Bar (< 768px, outside backdrop-filter header) ── */}

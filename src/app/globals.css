@@ -257,7 +257,12 @@ input[type='range']::-moz-range-thumb {
   .christmas-twinkle,
   .christmas-twinkle-delayed,
   .christmas-tree-sway,
-  .christmas-tree-sway-alt {
+  .christmas-tree-sway-alt,
+  .christmas-bulb-a,
+  .christmas-bulb-b,
+  .christmas-bulb-c,
+  .christmas-ornament-sway,
+  .christmas-deer-gallop {
     animation: none !important;
   }
   .intro-exit-sheen {
@@ -303,6 +308,65 @@ input[type='range']::-moz-range-thumb {
 .christmas-tree-sway-alt {
   transform-origin: bottom center;
   animation: christmasTreeSway 5.2s ease-in-out 0.8s infinite;
+  will-change: transform;
+}
+
+@keyframes christmasBulbGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes christmasOrnamentSway {
+  0%, 100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes christmasDeerGallop {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0) rotate(1.8deg);
+  }
+}
+
+.christmas-bulb-a {
+  transform-origin: center top;
+  animation: christmasBulbGlow 1.9s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.christmas-bulb-b {
+  transform-origin: center top;
+  animation: christmasBulbGlow 2.3s ease-in-out 0.65s infinite;
+  will-change: opacity, transform;
+}
+
+.christmas-bulb-c {
+  transform-origin: center top;
+  animation: christmasBulbGlow 2.1s ease-in-out 1.25s infinite;
+  will-change: opacity, transform;
+}
+
+.christmas-ornament-sway {
+  transform-origin: top center;
+  animation: christmasOrnamentSway 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.christmas-deer-gallop {
+  transform-origin: center center;
+  animation: christmasDeerGallop 0.42s ease-in-out infinite;
   will-change: transform;
 }
 
